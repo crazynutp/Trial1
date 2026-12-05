@@ -42,6 +42,7 @@ jobs:
         if: (github.event_name == 'schedule' && github.event.schedule == '30 13 * * 1-5') || (github.event_name == 'workflow_dispatch' && github.event.inputs.job_type == 'morning_scan')
         env:
           DISCORD_PREMARKET_WEBHOOK_URL: ${{ secrets.DISCORD_PREMARKET_WEBHOOK_URL }}
+          DISCORD_SCORE70_WEBHOOK_URL: ${{ secrets.DISCORD_SCORE70_WEBHOOK_URL }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
           python scripts/small_cap_gappers.py

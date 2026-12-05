@@ -674,14 +674,26 @@ def generate_static_chart_image(ticker, company, hist_df, output_path):
 
 
 
-def generate_discord_edge_table_embed(records, known_catalysts=None, history_records=None, cohort_stats=None, max_rows=8):
-    if not records:
-        return None
-    project_root = Path(__file__).resolve().parent.parent
-    if known_catalysts is None:
-        cat_file = project_root / "reports" / "catalysts.json"
-        known_catalysts = json.load(open(cat_file, encoding="utf-8")) if cat_file.exists() else {}
+def _infer_catalyst_category(ticker, company, intel=None, item=None):
+    if intel and intel.get("category"):
+        return intel["category"]
+    if item and item.get("catalyst_category"):
+        return item["catalyst_category"]
+    cat_lower = (company or "").lower()
+    t_upper = (ticker or "").upper()
+    if any(w in cat_lower for w in ["therapeutics", "pharma", "bio", "health", "medical", "clinical"]) or t_upper in ["TCRT", "SPRC", "PFAI", "LUNG", "LPCN", "MEDS", "NXL"]:
+        return "Biotech / Pharma"
+    if any(w in cat_lower for w in ["tech", "ai", "labs", "software", "computing", "cloud", "semiconductor", "space", "satellite"]) or t_upper in ["XLAB", "MNDR", "GIXI", "POET", "VEEA", "SMX", "SAIQ"]:
+        return "AI / Tech / Hardware"
+    if any(w in cat_lower for w in ["crypto", "bitcoin", "blockchain"]) or t_upper in ["AEHL", "AMOD"]:
+        return "Crypto / Treasury"
+    if any(w in cat_lower for w in ["capital", "acquisition", "merger", "nasdaq", "compliance"]) or t_upper in ["NCPL", "CYCU", "BMMX", "AAME"]:
+        return "Compliance / Uplisting"
+    return "Contract / Momentum"
 
+
+def _load_history_and_cohort_stats(history_records=None, cohort_stats=None):
+    project_root = Path(__file__).resolve().parent.parent
     if history_records is None:
         hist_file = project_root / "data" / "gappers_history.csv"
         if hist_file.exists():
@@ -692,11 +704,48 @@ def generate_discord_edge_table_embed(records, known_catalysts=None, history_rec
                 history_records = []
         else:
             history_records = []
-
     if cohort_stats is None:
         cohort_stats = compute_4d_cohort_stats(history_records)
+    history_lookup = {r["ticker"].upper(): r for r in history_records if r.get("ticker")}
+    return history_records, cohort_stats, history_lookup
 
-    history_lookup = {r['ticker'].upper(): r for r in history_records if r.get('ticker')}
+
+def compute_records_11d_profiles(records, known_catalysts=None, history_records=None, cohort_stats=None):
+    """Return {TICKER: (composite_score, avg_win, avg_run, avg_dump, cat_category)} for scanner records."""
+    project_root = Path(__file__).resolve().parent.parent
+    if known_catalysts is None:
+        cat_file = project_root / "reports" / "catalysts.json"
+        known_catalysts = json.load(open(cat_file, encoding="utf-8")) if cat_file.exists() else {}
+    _, cohort_stats, history_lookup = _load_history_and_cohort_stats(history_records, cohort_stats)
+    profiles = {}
+    for item in records or []:
+        ticker = (item.get("name") or item.get("ticker", "")).split(":")[-1].upper()
+        company = item.get("description") or item.get("company") or ticker
+        intel = known_catalysts.get(ticker, {}) if known_catalysts else {}
+        cat_category = _infer_catalyst_category(ticker, company, intel=intel, item=item)
+        assigned = get_stock_assigned_cohorts(item, cat_category, history_lookup)
+        composite_score, avg_win, avg_run, avg_dump = compute_11d_score_from_assigned(assigned, cat_category, cohort_stats)
+        profiles[ticker] = (composite_score, avg_win, avg_run, avg_dump, cat_category)
+    return profiles
+
+
+def generate_discord_edge_table_embed(
+    records,
+    known_catalysts=None,
+    history_records=None,
+    cohort_stats=None,
+    max_rows=8,
+    title="📋 11D Momentum Edge & Probability Leaderboard",
+    description="Comprehensive pre-market cohort probabilities, volume metrics, and catalyst rankings.",
+):
+    if not records:
+        return None
+    project_root = Path(__file__).resolve().parent.parent
+    if known_catalysts is None:
+        cat_file = project_root / "reports" / "catalysts.json"
+        known_catalysts = json.load(open(cat_file, encoding="utf-8")) if cat_file.exists() else {}
+
+    history_records, cohort_stats, history_lookup = _load_history_and_cohort_stats(history_records, cohort_stats)
 
     fields = []
     for idx, item in enumerate(records[:max_rows]):
@@ -708,26 +757,10 @@ def generate_discord_edge_table_embed(records, known_catalysts=None, history_rec
         float_shares = float(item.get("float_shares_outstanding") or item.get("float_shares") or 1)
         rel_vol = float(item.get("relative_volume_10d_calc") or item.get("rvol") or 1.0)
 
-        turnover_pct = (pm_vol / float_shares) * 100 if float_shares else 0
         rotation_multiple = pm_vol / float_shares if float_shares else 0
 
         intel = known_catalysts.get(ticker, {}) if known_catalysts else {}
-        if intel.get("category"):
-            cat_category = intel["category"]
-        elif item.get("catalyst_category"):
-            cat_category = item["catalyst_category"]
-        else:
-            cat_lower = (company or "").lower()
-            if any(w in cat_lower for w in ["therapeutics", "pharma", "bio", "health", "medical", "clinical"]):
-                cat_category = "Biotech / Pharma"
-            elif any(w in cat_lower for w in ["tech", "ai", "labs", "software", "computing"]):
-                cat_category = "AI / Tech / Hardware"
-            elif any(w in cat_lower for w in ["crypto", "bitcoin", "blockchain"]):
-                cat_category = "Crypto / Treasury"
-            elif any(w in cat_lower for w in ["capital", "acquisition", "compliance", "nasdaq"]):
-                cat_category = "Compliance / Uplisting"
-            else:
-                cat_category = "Contract / Momentum"
+        cat_category = _infer_catalyst_category(ticker, company, intel=intel, item=item)
 
         assigned = get_stock_assigned_cohorts(item, cat_category, history_lookup)
         composite_score, avg_win, _, avg_dump = compute_11d_score_from_assigned(assigned, cat_category, cohort_stats)
@@ -744,8 +777,8 @@ def generate_discord_edge_table_embed(records, known_catalysts=None, history_rec
         })
 
     return {
-        "title": "📋 11D Momentum Edge & Probability Leaderboard",
-        "description": "Comprehensive pre-market cohort probabilities, volume metrics, and catalyst rankings.",
+        "title": title,
+        "description": description,
         "color": 3447003,
         "fields": fields,
         "footer": {"text": "Antigravity Momentum Engine • Quantitative 11D Edge Radar"}
@@ -877,174 +910,214 @@ def post_discord_webhook_chunked(
     return all_ok
 
 
-def send_discord_digest(records, known_catalysts, chart_images=None):
+def _build_stock_discord_embeds(target_records, known_catalysts, chart_images, score_profiles, embed_colors=None):
+    """Build detailed Discord stock embeds and attachment pairs for a given record list."""
+    embed_colors = embed_colors or [1096065, 3447003, 16101131]
+    embeds = []
+    attachments = []
+
+    for idx, item in enumerate(target_records):
+        ticker = (item.get("name") or item.get("ticker", "")).split(":")[-1].upper()
+        company = item.get("description", ticker)
+        price = float(item.get("close") or 0.0)
+        gap_pct = float(item.get("premarket_change") or 0.0)
+        pm_vol = float(item.get("premarket_volume") or 0)
+        float_shares = float(item.get("float_shares_outstanding") or 1)
+        rel_vol = float(item.get("relative_volume_10d_calc") or 0.0)
+
+        turnover_pct = (pm_vol / float_shares) * 100 if float_shares else 0
+        rotation_multiple = pm_vol / float_shares if float_shares else 0
+
+        intel = (known_catalysts or {}).get(ticker, {})
+        catalyst_desc = intel.get("what_happened") or fetch_fallback_headlines(ticker)
+        risk_desc = intel.get("float_rotation_risk") or (
+            f"Float turnover is {turnover_pct:.0f}% ({rotation_multiple:.1f}x float rotation). Elevated intraday volatility."
+        )
+        support = intel.get("support_level", f"${price * 0.88:.2f}")
+        resistance = intel.get("resistance_level", f"${price * 1.15:.2f}")
+
+        score_11d, avg_win, _, avg_dump, cat_category = score_profiles.get(
+            ticker, (50, 0.0, 0.0, 0.0, _infer_catalyst_category(ticker, company, intel=intel, item=item))
+        )
+
+        embed = {
+            "title": f"🚀 #{idx + 1}: {ticker} — {company} (+{gap_pct:.1f}% GAP)",
+            "url": f"https://www.tradingview.com/symbols/{ticker}/",
+            "color": embed_colors[idx % len(embed_colors)],
+            "fields": [
+                {"name": "💵 Pre-Market Price", "value": f"${price:.2f}", "inline": True},
+                {"name": "📊 Pre-Market Vol", "value": f"{format_number(pm_vol)}", "inline": True},
+                {"name": "🏊 Estimated Float", "value": f"{format_number(float_shares)}", "inline": True},
+                {"name": "🔄 Float Turnover", "value": f"**{turnover_pct:.0f}%** ({rotation_multiple:.1f}x)", "inline": True},
+                {"name": "⚡ Relative Vol (10d)", "value": f"{rel_vol:.1f}x", "inline": True},
+                {"name": "🎯 Key Levels", "value": f"Sup: {support} | Res: {resistance}", "inline": True},
+                {
+                    "name": "🔥 11D Quant Edge",
+                    "value": f"**{score_11d}/100** (`{cat_category}`) • Edge: `{avg_win:.1f}% Win / {avg_dump:.1f}% Dump`",
+                    "inline": False,
+                },
+                {"name": "📰 Layman Catalyst & What Happened", "value": catalyst_desc[:1000], "inline": False},
+                {"name": "⚠️ Risk & Dilution Note", "value": risk_desc[:1000], "inline": False},
+                {"name": "🌐 Interactive Web Dashboard", "value": "[👉 Open Full Dashboard with Live Charts](https://crazynutp.github.io/Trial1/)", "inline": False},
+            ],
+            "footer": {"text": "Antigravity Pre-Market Momentum Engine • TradingView & yfinance"},
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+        }
+
+        img_path = None
+        if isinstance(chart_images, dict):
+            img_path = chart_images.get(ticker) or chart_images.get(item.get("ticker")) or chart_images.get(idx)
+        elif isinstance(chart_images, list) and idx < len(chart_images):
+            img_path = chart_images[idx]
+        elif (isinstance(chart_images, (str, Path)) or hasattr(chart_images, "exists")) and idx == 0:
+            img_path = chart_images
+
+        if img_path and Path(img_path).exists():
+            safe_ticker = "".join(c if c.isalnum() else "_" for c in ticker)
+            attach_filename = f"chart_{safe_ticker}.png" if safe_ticker else f"chart_{idx}.png"
+            embed["image"] = {"url": f"attachment://{attach_filename}"}
+            attachments.append((attach_filename, Path(img_path)))
+
+        embeds.append(embed)
+
+    return embeds, dict(attachments)
+
+
+def send_discord_digest(records, known_catalysts, chart_images=None, score_threshold_70=70):
 
     webhook_url = os.environ.get("DISCORD_PREMARKET_WEBHOOK_URL") or os.environ.get("DISCORD_WEBHOOK_URL", DEFAULT_DISCORD_WEBHOOK_URL)
 
-    if not webhook_url:
+    score70_webhook_url = os.environ.get("DISCORD_SCORE70_WEBHOOK_URL", "").strip()
+
+    if not webhook_url and not score70_webhook_url:
 
         print("[!] No Discord webhook configured. Skipping notification.")
 
         return False
 
-
-
     print(f"\n[*] Preparing Discord webhook notification...")
-
-
 
     if not records:
 
-        return post_discord_webhook_chunked(
+        if webhook_url:
 
-            webhook_url,
+            return post_discord_webhook_chunked(
 
-            "☀️ **Pre-Market Momentum Digest**\n*No securities currently meet the momentum gapper criteria.*",
+                webhook_url,
 
-            [],
+                "☀️ **Pre-Market Momentum Digest**\n*No securities currently meet the momentum gapper criteria.*",
 
-            timeout=10,
+                [],
 
-        )
+                timeout=10,
 
+            )
 
+        return True
 
-    embed_colors = [1096065, 3447003, 16101131]
+    score_profiles = compute_records_11d_profiles(records, known_catalysts=known_catalysts)
 
-    embeds = []
-    table_embed = generate_discord_edge_table_embed(records, known_catalysts)
-    if table_embed:
-        embeds.append(table_embed)
+    main_ok = True
 
-    attachments_to_send = []
+    if webhook_url:
 
+        embeds = []
 
+        table_embed = generate_discord_edge_table_embed(records, known_catalysts)
 
-    top_records = records[:3]
+        if table_embed:
 
-    for idx, item in enumerate(top_records):
+            embeds.append(table_embed)
 
-        ticker = item.get("name") or item.get("ticker", "").split(":")[-1]
+        stock_embeds, attachments_map = _build_stock_discord_embeds(
 
-        company = item.get("description", ticker)
-
-        price = item.get("close", 0.0)
-
-        gap_pct = item.get("premarket_change", 0.0)
-
-        pm_vol = item.get("premarket_volume", 0)
-
-        float_shares = item.get("float_shares_outstanding") or 1
-
-        rel_vol = item.get("relative_volume_10d_calc", 0.0)
-
-
-
-        turnover_pct = (pm_vol / float_shares) * 100 if float_shares else 0
-
-        rotation_multiple = pm_vol / float_shares if float_shares else 0
-
-
-
-        intel = known_catalysts.get(ticker, {})
-
-        catalyst_desc = intel.get("what_happened") or fetch_fallback_headlines(ticker)
-
-        risk_desc = intel.get("float_rotation_risk") or (
-
-            f"Float turnover is {turnover_pct:.0f}% ({rotation_multiple:.1f}x float rotation). Elevated intraday volatility."
+            records[:3], known_catalysts, chart_images, score_profiles
 
         )
 
-        support = intel.get("support_level", f"${price * 0.88:.2f}")
+        embeds.extend(stock_embeds)
 
-        resistance = intel.get("resistance_level", f"${price * 1.15:.2f}")
+        main_ok = post_discord_webhook_chunked(
 
+            webhook_url=webhook_url,
 
+            content="☀️ **Pre-Market Momentum Digest**\n🌐 **Interactive Web Dashboard:** https://crazynutp.github.io/Trial1/",
 
-        embed = {
+            embeds=embeds,
 
-            "title": f"🚀 #{idx + 1}: {ticker} — {company} (+{gap_pct:.1f}% GAP)",
+            attachments_by_filename=attachments_map,
 
-            "url": f"https://www.tradingview.com/symbols/{ticker}/",
+        )
 
-            "color": embed_colors[idx] if idx < len(embed_colors) else 1096065,
+    # Dedicated #⭐70 Channel: send ONLY stocks with 11D Score >= 70
 
-            "fields": [
+    elite_records = [
 
-                {"name": "💵 Pre-Market Price", "value": f"${price:.2f}", "inline": True},
+        item for item in records
 
-                {"name": "📊 Pre-Market Vol", "value": f"{format_number(pm_vol)}", "inline": True},
+        if score_profiles.get((item.get("name") or item.get("ticker", "")).split(":")[-1].upper(), (0,))[0] >= score_threshold_70
 
-                {"name": "🏊 Estimated Float", "value": f"{format_number(float_shares)}", "inline": True},
+    ]
 
-                {"name": "🔄 Float Turnover", "value": f"**{turnover_pct:.0f}%** ({rotation_multiple:.1f}x)", "inline": True},
+    elite_ok = True
 
-                {"name": "⚡ Relative Vol (10d)", "value": f"{rel_vol:.1f}x", "inline": True},
+    if score70_webhook_url:
 
-                {"name": "🎯 Key Levels", "value": f"Sup: {support} | Res: {resistance}", "inline": True},
+        if not elite_records:
 
-                {"name": "📰 Layman Catalyst & What Happened", "value": catalyst_desc[:1000], "inline": False},
+            print(f"[*] No stocks with 11D Score >= {score_threshold_70} today. Skipping #⭐70 Discord channel.")
 
-                {"name": "⚠️ Risk & Dilution Note", "value": risk_desc[:1000], "inline": False},
+        else:
 
-                {"name": "🌐 Interactive Web Dashboard", "value": "[👉 Open Full Dashboard with Live Charts](https://crazynutp.github.io/Trial1/)", "inline": False},
+            print(f"[*] Dispatching {len(elite_records)} stock(s) with 11D Score >= {score_threshold_70} to #⭐70 Discord channel...")
 
-            ],
+            elite_embeds = []
 
-            "footer": {"text": "Antigravity Pre-Market Momentum Engine • TradingView & yfinance"},
+            elite_table_embed = generate_discord_edge_table_embed(
 
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+                elite_records,
 
-        }
+                known_catalysts,
 
+                max_rows=len(elite_records),
 
+                title=f"⭐ {score_threshold_70}+ 11D Momentum Edge Leaderboard",
 
-        # Resolve chart image for this stock
+                description=f"Filtered pre-market momentum gappers scoring {score_threshold_70} or higher on the 11D Composite Edge model.",
 
-        img_path = None
+            )
 
-        if isinstance(chart_images, dict):
+            if elite_table_embed:
 
-            img_path = chart_images.get(ticker) or chart_images.get(item.get("ticker")) or chart_images.get(idx)
+                elite_table_embed["color"] = 10181046  # Purple/Elite highlight
 
-        elif isinstance(chart_images, list) and idx < len(chart_images):
+                elite_embeds.append(elite_table_embed)
 
-            img_path = chart_images[idx]
+            elite_stock_embeds, elite_attachments = _build_stock_discord_embeds(
 
-        elif (isinstance(chart_images, (str, Path)) or hasattr(chart_images, "exists")) and idx == 0:
+                elite_records, known_catalysts, chart_images, score_profiles, embed_colors=[10181046, 1096065, 3447003]
 
-            img_path = chart_images
+            )
 
+            elite_embeds.extend(elite_stock_embeds)
 
+            elite_ok = post_discord_webhook_chunked(
 
-        if img_path and Path(img_path).exists():
+                webhook_url=score70_webhook_url,
 
-            safe_ticker = "".join(c if c.isalnum() else "_" for c in ticker)
+                content=f"⭐ **70+ High-Edge Pre-Market Alert (11D Score ≥ {score_threshold_70})**\n🌐 **Interactive Web Dashboard:** https://crazynutp.github.io/Trial1/",
 
-            attach_filename = f"chart_{safe_ticker}.png" if safe_ticker else f"chart_{idx}.png"
+                embeds=elite_embeds,
 
-            embed["image"] = {"url": f"attachment://{attach_filename}"}
+                attachments_by_filename=elite_attachments,
 
-            attachments_to_send.append((attach_filename, Path(img_path)))
+            )
 
+    else:
 
+        print("[*] DISCORD_SCORE70_WEBHOOK_URL not configured. Skipping #⭐70 channel.")
 
-        embeds.append(embed)
-
-
-
-    return post_discord_webhook_chunked(
-
-        webhook_url=webhook_url,
-
-        content="☀️ **Pre-Market Momentum Digest**\n🌐 **Interactive Web Dashboard:** https://crazynutp.github.io/Trial1/",
-
-        embeds=embeds,
-
-        attachments_by_filename=dict(attachments_to_send),
-
-    )
+    return main_ok and elite_ok
 
 
 
@@ -8964,9 +9037,17 @@ def run_scanner():
 
     print(f"\n[*] Generating multi-session chart images for stocks sent to Discord...")
 
-    top_records = records[:3]
+    score_profiles_for_charts = compute_records_11d_profiles(records, known_catalysts=known_catalysts, history_records=history_records, cohort_stats=cohort_stats)
 
-    for r_idx, r_item in enumerate(top_records):
+    chart_targets = list(records[:3])
+    seen_chart_tickers = {(r.get("name") or r.get("ticker", "")).split(":")[-1].upper() for r in chart_targets}
+    for r_item in records:
+        rt = (r_item.get("name") or r_item.get("ticker", "")).split(":")[-1].upper()
+        if rt not in seen_chart_tickers and score_profiles_for_charts.get(rt, (0,))[0] >= 70:
+            chart_targets.append(r_item)
+            seen_chart_tickers.add(rt)
+
+    for r_idx, r_item in enumerate(chart_targets):
 
         r_ticker = r_item.get("name") or r_item.get("ticker", "").split(":")[-1]
 
