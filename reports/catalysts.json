@@ -1,35 +1,69 @@
 {
+  "WORX": {
+    "catalyst_title": "Nasdaq Panel Listing Reinstatement, Multi-State Healthcare Expansion & Resale S-3 Effectiveness",
+    "what_happened": "SCWorx Corp. (NASDAQ: WORX) regained compliance and officially resumed trading on The Nasdaq Capital Market under a 1-year Panel Monitor, removing immediate delisting overhang. The company also signed a multi-year healthcare data management agreement across NM, AZ, CO, and UT, following a Massachusetts hospital network contract, driving first-half gross margins up 122% to $705k with reduced net loss ($295k vs $2.4M). In late October 2026, the SEC declared effective SCWorx's Form S-3/A and Form 424(b)(3) prospectus covering the resale of common stock and shares issuable upon warrant exercises.",
+    "chart_breakdown": "WORX gapped up +13.29% in pre-market trade to $1.43 on 1.18M shares (0.86x float turnover on a 1.38M share micro-float), defending its post-reinstatement consolidation shelf above $1.30.",
+    "float_rotation_risk": "Active Resale Prospectus (S-3/A) & 1-Year Monitor Overhang: The declared-effective resale prospectus allows institutional noteholders and warrant holders to liquidate registered shares directly into liquidity spikes. Given the micro-cap valuation ($1.98M cap) and 1-year panel monitor, sharp intraday pullbacks can occur if early buyers fail to defend $1.35.",
+    "support_level": "$1.32 / $1.18 / $1.02",
+    "resistance_level": "$1.65 / $1.95 / $2.30",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Hard News"
+  },
+  "SAIQ": {
+    "catalyst_title": "SpaceX Falcon 9 Satellite Launch for QSOC & Post-SPAC Debut with 88.5% WISeKey Control",
+    "what_happened": "WISeSat.Space commenced trading on Nasdaq following its reverse-SPAC merger with Columbus Acquisition Corp, recently highlighted by partner FOSSA Systems successfully deploying the FOSSASAT-2E27 satellite aboard a SpaceX Falcon 9 Bandwagon-5 mission. The satellite integrates sister company SEALSQ Corp's (LAES) VaultIC hardware security to validate quantum-resilient communications in orbit, anchoring WISeSat's 100-satellite Quantum Spatial Orbital Cloud (QSOC) roadmap. Parent WISeKey (WQEY) maintains an 88.5% majority stake.",
+    "chart_breakdown": "SAIQ gapped up +8.02% in pre-market trade to $6.73 with 441.4k shares traded, continuing its steady accumulation trend and consolidating gains above the $6.20 breakout zone on an 8.28M public float.",
+    "float_rotation_risk": "Fresh De-SPAC & Structural Overhead: Turnover is 0.1x pre-market on 8.28M float. As a newly public space-tech de-SPAC, the company faces capital intensity, lock-up expiration overhang, and warrant exposure. Sustained volume at regular open is required to maintain upward traction.",
+    "support_level": "$6.10 / $5.50",
+    "resistance_level": "$7.25 / $8.00",
+    "category": "AI / Tech / Hardware",
+    "catalyst_tag": "Hard News"
+  },
+  "AAME": {
+    "catalyst_title": "Overdue FY2025 Form 10-K Net Income Turnaround ($6.02M) & Truist Credit Agreement Waiver",
+    "what_happened": "Atlantic American officially filed its overdue FY2025 Form 10-K on October 16 (amended Oct 17), revealing $210.4M in revenue and a sharp net income turnaround to $6.02M ($0.28/share). Simultaneously, Truist Bank executed 4th and 5th credit agreement amendments waiving technical compliance defaults and extending audit deadlines to Oct 23. While management expects a Nasdaq staff delisting determination due to delayed 2026 interim filings, they plan to appeal to a Hearings Panel.",
+    "chart_breakdown": "AAME surged +40.0% in pre-market trade to $1.05 on over 25.0 million shares (32.4x its 10-day benchmark volume), breaking above the psychological $1.00 threshold with rapid morning float rotation.",
+    "float_rotation_risk": "High Float Turnover (1.2x): With 25.0M pre-market volume against a 20.29M float, the float has completely turned over in early hours. Significant structural risks persist: pending Nasdaq delisting notices for delayed 2026 quarterly filings and restatements of 2024 insurance premium receivables create high fade risk if appeal progress stalls.",
+    "support_level": "$0.85 / $0.72",
+    "resistance_level": "$1.20 / $1.45"
+  },
   "TCRT": {
     "catalyst_title": "Acquisition of Velaris Therapeutics & Oversubscribed $350M Preferred Financing",
     "what_happened": "Alaunos announced the completed acquisition of Velaris Therapeutics (a Paragon Labs incubator company focused on pulmonary arterial hypertension and cardiopulmonary biologics like VLR199). Simultaneously, Alaunos secured an oversubscribed $350 million Series C preferred stock financing led by Fairmount with Venrock, T. Rowe Price, Wellington Management, and Janus Henderson, securing runway into 2029. An amended Schedule 13D filed October 15 affirmed Fairmount's 19.99% stake and planned board reconstitutions.",
-    "chart_breakdown": "TCRT exploded +31.2% in pre-market to $2.18 on over 10.1M shares, extending its multi-session momentum after initially surging ~200% on October 13. The stock continues to hold strong volume shelves above $2.00 with heavy algorithmic absorption.",
-    "float_rotation_risk": "High Float Rotation (4.3x): With a tight float of 2.33M shares, pre-market volume of 10.1M represents more than 4x float rotation. While near-term cash runway is secured into 2029, long-term dilution risk exists upon eventual Series C preferred conversion.",
-    "support_level": "$1.90 / $1.75",
-    "resistance_level": "$2.50 / $3.03"
+    "chart_breakdown": "TCRT gained +20.5% in pre-market to $2.63 on over 14.4M shares (6.2x float rotation), extending multi-session momentum from its Velaris acquisition and $350M preferred financing.",
+    "float_rotation_risk": "High Float Rotation (6.2x): With a tight float of 2.33M shares, pre-market volume of 14.5M represents over 6x float turnover. While near-term cash runway is secured into 2029, long-term dilution risk exists upon eventual Series C preferred conversion.",
+    "support_level": "$2.20 / $1.90",
+    "resistance_level": "$2.90 / $3.35"
   },
   "NCPL": {
-    "catalyst_title": "Regained Nasdaq Minimum Bid Compliance & Appointed New Independent Auditor Adeptus Partners",
-    "what_happened": "Netcapital announced that Nasdaq confirmed the company officially regained compliance with the $1.00 minimum bid price requirement (Rule 5550(a)(2)) following 10 consecutive trading days above $1.00. Concurrently, Netcapital engaged Adeptus Partners, LLC as its new independent auditor to audit fiscal years 2022-2026 and complete delinquent Form 10-K and 10-Q filings ahead of the October 23 Nasdaq deadline.",
-    "chart_breakdown": "NCPL gapped up +29.8% to $1.98 on 1.75M pre-market shares, continuing upward follow-through after climbing +24.5% in yesterday's session on 46.9M shares.",
-    "float_rotation_risk": "High Float Turnover (~84%): Trading 1.75M shares against a 2.09M float represents ~0.8x pre-market float turnover (and 46.9M shares regular volume yesterday). Structural risks remain: ongoing SEC litigation, investor securities class actions (Dec 7 lead plaintiff deadline), and the impending October 23 Nasdaq deadline to file delinquent 10-K/10-Q reports.",
-    "support_level": "$1.40 / $1.25",
-    "resistance_level": "$1.85 / $2.10"
+    "catalyst_title": "Micro-Float Technical Rebound Amid Nasdaq Filing/Bid Extensions & Dec 7 Class Action Deadline",
+    "what_happened": "Netcapital (NASDAQ: NCPL) is rebounding in pre-market trading after pulling back over four consecutive sessions from its Nov 19 high ($4.20) to its Nov 25 close ($1.87). Fundamental headlines remain dominated by regulatory and legal overhangs: Nasdaq's listing exception for overdue filings (Rule 5250(c)(1)), a minimum bid-price extension to Feb 1, 2027, August 2026 SEC revenue-inflation charges and auditor resignation, plus law firm alerts (Nov 26-27) ahead of the Dec 7, 2026 securities class action lead plaintiff deadline.",
+    "chart_breakdown": "NCPL gapped up +18.72% in pre-market trade from its $1.87 Nov 25 close (PM open $2.33, PM high $2.43, PM low $2.17, trading ~$2.20-$2.22) on ~576k-584k pre-market shares (0.3x float rotation on a 2.09M public float; 0.4x 10d relative volume).",
+    "float_rotation_risk": "High Speculative Reversal & Legal/Filing Overhang: Despite tight 2.09M float bounce mechanics, delinquent SEC periodic reports, auditor transition, and the Dec 7 lead plaintiff deadline create severe headline and fade risk if $2.17 PM low fails.",
+    "support_level": "$2.17 / $1.87 / $1.78",
+    "resistance_level": "$2.43 / $2.57 / $2.74",
+    "category": "Compliance / Uplisting",
+    "catalyst_tag": "Technical / Litigation Overhang"
   },
   "XLAB": {
     "catalyst_title": "$8.2M NVIDIA HGX B300 GPU Server Supply Contract & 14.7% Institutional Stake",
-    "what_happened": "Exascale Labs filed an 8-K disclosing an $8,208,000 contract with Sunon Inc. to deliver 12 NVIDIA HGX B300 GPU servers (96 next-gen GPUs) and high-performance computing infrastructure. Additionally, Schedule 13G and Form 3 filings on October 15 revealed ARC Group International holds a 14.7% beneficial ownership stake (4.95M shares), accelerating momentum interest.",
-    "chart_breakdown": "XLAB gapped up +20.2% to $1.36 on massive relative volume of 159x with 10.8M shares trading in pre-market, establishing a base above the 20-period 5m SMA and testing $1.50+ morning levels.",
-    "float_rotation_risk": "Post-SPAC Volatility & Cash Burn Risk: With a float of 19.4M shares, rotation is at ~0.6x in pre-market. As a recent de-SPAC (late August 2026), the company carries high operational cash burn and negative equity, creating risk of secondary equity offerings or warrant execution into price surges.",
-    "support_level": "$1.20 / $1.10",
-    "resistance_level": "$1.55 / $1.85"
+    "what_happened": "Exascale Labs filed an 8-K disclosing an $8,208,000 contract with Sunon Inc. to deliver 12 NVIDIA HGX B300 GPU servers (96 next-gen GPUs) and high-performance computing infrastructure. Additionally, Schedule 13G and Form 3 filings revealed ARC Group International holds a 14.7% beneficial ownership stake (4.95M shares), accelerating momentum interest.",
+    "chart_breakdown": "XLAB gapped up +11.4% to $2.72 on heavy volume of 7.67M shares (0.5x float turnover on 14.45M float), sustaining bullish momentum above its 20-period 5m SMA.",
+    "float_rotation_risk": "Post-SPAC Volatility & Large Float: With a float of 14.45M shares and 7.67M traded, rotation is at ~0.5x in pre-market. As a recent de-SPAC (late August 2026), the company carries high operational cash burn, creating risk of secondary equity offerings or warrant execution into price surges.",
+    "support_level": "$2.40 / $2.15",
+    "resistance_level": "$3.00 / $3.40",
+    "category": "AI / Tech / Hardware",
+    "catalyst_tag": "Hard News"
   },
   "SPRC": {
-    "catalyst_title": "Strategic Transformation into Agentic AI Technologies for Cybersecurity & Fintech",
-    "what_happened": "SciSparc officially announced a major corporate transformation on October 15, 2026, pivoting its core business toward agentic AI-powered technologies with direct applications in cybersecurity and financial technology. This follows subsidiary NeuroThera Labs' breakthrough quantum-enabled analysis of billions of gene combinations on an S&P 500 company's quantum architecture, triggering immense retail and algorithmic momentum.",
-    "chart_breakdown": "SPRC erupted over +25% in pre-market trade, surging toward multi-dollar morning highs on an astonishing 12.1+ million pre-market shares. Heavy buying volume is absorbing supply and sustaining price action above the 20-period 5m SMA.",
-    "float_rotation_risk": "Monumental Float Turnover (>2,160%): With an ultra-low float of just 562k shares, the float turned over more than 21 times before the opening bell! While micro-float squeeze mechanics fuel explosive vertical momentum, SciSparc has a market cap of only ~$2.1M, creating severe structural risk of rapid capital raises, registered direct offerings, or warrant exercises on elevated liquidity.",
-    "support_level": "$3.20 / $2.85",
-    "resistance_level": "$4.20 / $4.80"
+    "catalyst_title": "Strategic Transformation into Agentic AI & NeuroThera Clinical Progress",
+    "what_happened": "SciSparc officially announced a major corporate transformation, pivoting its core business toward agentic AI-powered technologies with direct applications in cybersecurity and financial technology. This follows subsidiary NeuroThera Labs quantum-enabled analysis of billions of gene combinations and European Qualified Person (QP) batch release certification for its Phase IIb SCI-110 Tourette syndrome clinical trial supply.",
+    "chart_breakdown": "SPRC erupted over +44% in pre-market trade to $1.09, surging on 9.79M shares. Pre-market volume represents an astounding 17.4x float turnover on a tiny 563k float, sustaining price above the 20-period 5m SMA.",
+    "float_rotation_risk": "Monumental Float Turnover (17.4x): With an ultra-low float of just 563k shares, the float turned over more than 17 times before the opening bell! While micro-float squeeze mechanics fuel explosive vertical momentum, SciSparc has a micro-cap valuation (~$625k), creating severe structural risk of rapid capital raises, registered direct offerings, or warrant exercises on elevated liquidity.",
+    "support_level": "$0.95 / $0.85",
+    "resistance_level": "$1.35 / $1.65",
+    "category": "Biotech / Pharma",
+    "catalyst_tag": "Hard News"
   },
   "BMMX": {
     "catalyst_title": "Official Uplisting to Nasdaq Capital Market Under Ticker 'BMMX' Trading Commences Today",
@@ -72,20 +106,24 @@
     "resistance_level": "$3.45 / $4.00"
   },
   "MEDS": {
-    "catalyst_title": "Corexa Pharmacy September Revenue Tops $1.0M (+66% vs July) & Product Expansion",
-    "what_happened": "DataMeds AI (formerly Trxade Health) announced preliminary September revenue for its Corexa Pharmacy division exceeding $1.0M, jumping 66% compared to July 2026. The company also announced the commercial launch of its Galectovid DTC product and planned rollout of Long COVID health features across its 6,500-pharmacy network.",
-    "chart_breakdown": "MEDS opened with a +22.7% pre-market gap, pushing through the $3.90 barrier on 18.6 million shares. Volume was over 5x its 10-day benchmark as momentum algorithms and retail traders piled into healthcare turnarounds.",
-    "float_rotation_risk": "High Float Turnover (>1,215%): Trading volume was more than 12x the total available public float (1.53M shares). With ongoing Nasdaq equity requirements and historically high micro-cap offering volatility, afternoon fade risk is high if early momentum stalls.",
-    "support_level": "$3.50 / $3.20",
-    "resistance_level": "$4.10 / $4.50"
+    "catalyst_title": "$21.13M Debt-to-Preferred Conversion for Nasdaq Equity & REBOOT App Covered-Lives Correction (>1.5M)",
+    "what_happened": "DataMeds AI, Inc. (NASDAQ: MEDS) announced on Nov 30, 2026 the automatic conversion of ~$21.13M in May 2026 convertible debt into Series A Convertible Preferred Stock (25,000 shares designated at $1,000 stated value) to strengthen stockholders' equity for Nasdaq continued listing standards. On Dec 1, 2026, DataMeds issued an official correction clarifying that pending MCO agreements for its REBOOT 'Health Lives Here' mobile app address over 1.5 million members (revising downward an earlier 2.5M figure), alongside a 25,000-life HMO contract slated for Dec 2026/Q1 2027 rollout. Builds on Q3 2026 revenue of $2.67M (+50% QoQ) and Helomics' TBIA cancer AI acquisition.",
+    "chart_breakdown": "MEDS is rebounding +12.82% in pre-market trade off its $1.17 prior close (after dropping -26.88% in the prior session; PM open $1.56, PM high $1.79, PM low $1.25, trading ~$1.32-$1.35) on 7.82M pre-market shares (2.7x float rotation on a 2.88M float; 0.3x 10d RVOL).",
+    "float_rotation_risk": "Headline Revision Whipsaw, Active ATM & 2.7x Turnover Fade Risk: After spiking to $1.79 PM high and fading toward $1.35 following the downward covered-lives correction (1.5M vs 2.5M), active At-The-Market (ATM) equity issuance capacity and post-selloff overhead supply create elevated fade risk if $1.25/$1.17 support gives way.",
+    "support_level": "$1.25 / $1.17 / $1.05",
+    "resistance_level": "$1.50 / $1.79 / $2.00",
+    "category": "Biotech / Pharma",
+    "catalyst_tag": "Hard News"
   },
   "AEHL": {
-    "catalyst_title": "$100M ATM Equity Agreement, Trading Halt & Strategic Bitcoin/Livestream Reserve Transformation",
-    "what_happened": "Antelope Enterprise experienced an extraordinary +183% momentum explosion following an exchange trading halt for pending news, a recently announced $100M At-The-Market (ATM) equity offering agreement with D. Boral Capital, and intense market enthusiasm surrounding its 'Genius Plan' crypto-treasury reserve strategy paired with livestream e-commerce operations.",
-    "chart_breakdown": "The stock soared from its previous close near $8.55 to highs above $24 in pre-market trade on massive volume surge exceeding 29x its 10-day benchmark. Multiple vertical intraday pushes tested the $25-$30 price band.",
-    "float_rotation_risk": "High Volatility & Active ATM Facility Risk: Float turnover surpassed 77% in pre-market and rotated multiple times intraday. The active $100M ATM shelf offering presents immediate risk of management selling shares into liquidity spikes.",
-    "support_level": "$12.00 / $10.50",
-    "resistance_level": "$24.00 / $30.00"
+    "catalyst_title": "Technical Breakout Continuation Above 50-Day MA, Nov 27 Volatility Halt & $100M ATM Overhang",
+    "what_happened": "Antelope Enterprise Holdings Limited (NASDAQ: AEHL) surged +37.98% in pre-market trade on November 30, 2026, extending Friday's +80.67% rally ($12.90 close) that triggered a brief Nasdaq volatility pause on November 27. Technical momentum turned sharply bullish after AEHL's MACD histogram crossed positive and shares reclaimed the 50-day moving average, amplifying low-float retail and algorithmic flows around its Kylin Cloud livestream e-commerce business and Bitcoin corporate treasury ('Genius Plan') narrative. However, structural dilution risk remains elevated from its active $100M At-The-Market (ATM) equity offering with D. Boral Capital and September 2026 $6.0M convertible notes.",
+    "chart_breakdown": "AEHL gapped up +37.98% in pre-market from its $12.90 Nov 27 close (PM open $13.38, PM low $12.69, spiking to a PM high of $20.96 and trading near $19.41 at 8:30 AM EST) on 646.9k pre-market shares and 93.6x 10-day relative volume across its 16.46M public float (0.04x PM turnover).",
+    "float_rotation_risk": "Active $100M ATM Shelf & Parabolic Reversal Risk: While 93.6x 10-day relative volume fuels vertical extension past $20, pre-market float rotation is modest (0.04x) and the active $100M ATM facility enables opportunistic equity issuance into strength, creating sharp opening fade risk if $17.50 fails.",
+    "support_level": "$17.50 / $15.80 / $12.90",
+    "resistance_level": "$20.96 / $22.50 / $25.00",
+    "category": "Crypto / Treasury",
+    "catalyst_tag": "Technical / Financing Overhang"
   },
   "GRML": {
     "catalyst_title": "EU Strategic Project Status for Offtake Partner & Arctic Security Critical Minerals Boom",
@@ -94,5 +132,641 @@
     "float_rotation_risk": "Moderate-to-High Float Turnover: With over 9M shares traded pre-market against a 12.0M float (76% pre-market float turnover), high liquidity volatility is expected. Note recent adoption of limited-duration rights plan.",
     "support_level": "$6.20 / $5.80",
     "resistance_level": "$7.50 / $8.20"
+  },
+  "AHT": {
+    "catalyst_title": "Advisor Fee Waiver ($17M Cash Relief), Open-Market Share Buyback Mandate & ATM Termination",
+    "what_happened": "On October 20–21, 2026, Ashford Hospitality Trust announced an agreement with external advisor Ashford Inc. to irrevocably waive base and incentive advisory fees for six months (Nov 2026–Apr 2027), conserving ~$17M in cash (~$2.60 per common share) without repayment obligation. Concurrently, Ashford Inc. entered a binding Share Purchase Agreement to acquire 2.5% of AHT's outstanding common stock in the open market each quarter for up to three years, subject to a 150% VWAP fee credit penalty for any shortfall. Finally, AHT terminated its Virtu Americas At-The-Market (ATM) equity distribution facility, eliminating near-term equity dilution overhang.",
+    "chart_breakdown": "AHT surged +38.5% in pre-market to $1.79 on extraordinary volume exceeding 9.3M shares (245.4x 10-day relative volume), rotating its 6.40M share float over 1.46 times before market open.",
+    "float_rotation_risk": "Moderate Float Turnover (1.5x): Terminating the ATM facility eliminates near-term share issuance overhang. However, high cumulative debt and preferred dividend obligations remain long-term headwind. Watch for intraday profit-taking near $2.10–$2.40 resistance.",
+    "support_level": "$1.55 / $1.42",
+    "resistance_level": "$2.10 / $2.40",
+    "category": "Compliance / Uplisting"
+  },
+  "INVE": {
+    "catalyst_title": "Preliminary Q3 2026 Profitability Turnaround & $20M Modified Dutch Auction Tender Offer",
+    "what_happened": "INVE Technologies (formerly Identiv) issued preliminary Q3 2026 financial expectations confirming a sharp operational turnaround following the divestiture of its IoT unit to Trackonomy Systems. Q3 revenue is guided at $2.9M–$3.1M with gross margins of 18%–19% and positive net income of $0.4M–$0.8M ($0.01–$0.02 EPS), marking a return to profitability. Simultaneously, the board authorized a $20 million modified Dutch auction self-tender offer to buy back stock at $2.85 to $3.40 per share—a substantial premium over its $2.22 pre-announcement close—validating balance sheet strength in its physical AI SaaS focus.",
+    "chart_breakdown": "INVE spiked +20.3% to $2.22 on over 5.0M shares in pre-market trading, establishing strong upward momentum toward the tender offer price floor of $2.85.",
+    "float_rotation_risk": "Low Float Turnover (0.2x): With a float of 22.9M shares, broader supply creates structural friction. However, the $20M cash tender offer at $2.85–$3.40 establishes a robust downside floor against aggressive short sellers.",
+    "support_level": "$2.05 / $1.92",
+    "resistance_level": "$2.85 / $3.40",
+    "category": "AI / Tech / Hardware"
+  },
+  "SPHL": {
+    "catalyst_title": "Ultra-Low Float (1.24M) Speculative Squeeze & Multi-Day Momentum on H1 Revenue Growth",
+    "what_happened": "Singapore-based residential and commercial renovation contractor Springview Holdings rallied on intense retail momentum and low-float mechanics. With a micro-float of just 1.24M shares, heavy speculative volume (3.56M shares) drove an aggressive 2.9x float turnover. Momentum builds on late-September interim reports showing 38% YoY revenue growth alongside recent corporate adoption of the 2026 Equity Incentive Plan.",
+    "chart_breakdown": "SPHL rallied +19.3% in pre-market to $2.43 on 3.56M shares (247.1x 10-day RVOL), demonstrating classic parabolic micro-cap rotation with sharp wick volatility near $2.80.",
+    "float_rotation_risk": "Extreme Float Churn (2.9x): Micro-cap construction runners with low institutional sponsorship typically suffer severe intraday dump risk once pre-market momentum fades. Strict stop discipline is essential.",
+    "support_level": "$2.10 / $1.85",
+    "resistance_level": "$2.80 / $3.25",
+    "category": "Contract / Momentum"
+  },
+  "YMAT": {
+    "catalyst_title": "Houston Commercial Drone-Frame Facility Acquisition & Form 6-K Positive Equity Turnaround",
+    "what_happened": "J-Star Holding filed its Form 6-K reporting an equity turnaround to positive $2.8M (up from -$6.8M) and an operational pivot away from outsourced manufacturing in China toward U.S. drone manufacturing. The company is actively negotiating the purchase of a commercial drone-frame manufacturing facility in Greater Houston, Texas to serve as headquarters for YMA (TX) INC., aimed at joint-venture UAV manufacturing for North American aerospace and defense/commercial partners.",
+    "chart_breakdown": "YMAT gapped up +19.42% in pre-market trade to $1.04 on 3.51M shares (1.9x float turnover on a 1.87M share micro-float), defending the pivotal $1.00 psychological support threshold.",
+    "float_rotation_risk": "Heavy Micro-Float Rotation & Execution Risks: With 1.9x float turnover pre-market, high churn introduces whipsaw risk. As a foreign private issuer establishing new US facilities, sustained capital discipline is critical. Secondary financing risk increases if the stock loses $0.95 support.",
+    "support_level": "$0.98 / $0.88 / $0.75",
+    "resistance_level": "$1.20 / $1.45 / $1.70",
+    "category": "AI / Tech / Hardware",
+    "catalyst_tag": "Hard News"
+  },
+  "TNMG": {
+    "catalyst_title": "Completion of Japanese Business Sale ($5.5M Consideration) to Secure Nasdaq $2.5M Equity Compliance",
+    "what_happened": "TNL Mediagene officially completed the sale of its Japanese business subsidiary (holding company for Mediagene Inc. and Infobahn Inc.) to MI Company Inc. in a management buyout led by former CEO Motoko Imada for $5.5M total consideration ($3.85M cash, $1.5M debt extinguishment, $0.15M set-off). The cash proceeds allow TNL Mediagene to satisfy Nasdaq Listing Rule 5550(b)(1) requiring $2.5M in stockholders' equity by its October 30 compliance deadline, eliminating immediate delisting risk following its prior $1.00 minimum bid compliance receipt.",
+    "chart_breakdown": "TNMG erupted +33.28% in pre-market trade to $3.05 on massive volume of 6.30M shares. Against an ultra-low float of 677.89k shares, this represents a staggering 9.30x float turnover (930%), crowning TNMG as the top pre-market momentum gapper and volume churn leader.",
+    "float_rotation_risk": "Monumental Float Churn (9.3x) & Post-MBO Operating Runway: Rotating the float over 9 times before 09:30 AM indicates extreme retail and algorithmic day-trading speculation. While the divestiture averts Nasdaq delisting and infuses $3.85M cash, executive resignations and the separation from Japanese assets leave the remaining business focused primarily on Taiwan, creating execution and long-term valuation uncertainty. High risk of sharp morning fade if $2.65 support fails.",
+    "support_level": "$2.65 / $2.30 / $1.85",
+    "resistance_level": "$3.50 / $4.20 / $5.00",
+    "category": "Compliance / Uplisting",
+    "catalyst_tag": "Hard News"
+  },
+  "SHMD": {
+    "catalyst_title": "Q3 Order Intake Surges to €67.8M, FY Guidance Raised to >€150M & €25M+ Malaysia HDI Contract",
+    "what_happened": "SCHMID Group announced exceptional Q3 2026 results with order intake reaching €67.8M (more than doubling sequentially) and total backlog jumping to €96.8M. Management raised full-year order intake guidance to >€150M (up from €125M–€150M) and reaffirmed revenue above €100M with 6%–9% EBITDA margin. Concurrently, SCHMID inked an equipment contract in excess of €25M with a key technology partner to expand advanced High-Density Interconnect (HDI) manufacturing capacity in Malaysia.",
+    "chart_breakdown": "SHMD gained +4.6% to $3.05 on 860k shares pre-market, building an institutional accumulation base following high-volume semiconductor equipment orders.",
+    "float_rotation_risk": "Low Float Turnover (0.2x): Higher market cap ($205M) and institutional float backing provide stronger fundamental support. Primary risk is wider bid-ask spreads during low-liquidity European crossover hours.",
+    "support_level": "$2.80 / $2.60",
+    "resistance_level": "$3.60 / $4.10",
+    "category": "AI / Tech / Hardware"
+  },
+  "GIXI": {
+    "catalyst_title": "Portfolio Co Quantum X Labs Deploys QEC Decoder on NVIDIA CUDA-Q & LayerQake Validation Across 3 IBM Quantum Processors",
+    "what_happened": "Gix Internet announced breakthrough achievements by its portfolio company Quantum X Labs Inc. (~13% stake), which successfully deployed its quantum error-correction (QEC) decoder on NVIDIA CUDA-Q, demonstrating 12-13% fewer logical errors compared to standard benchmarks using Google hardware data. Concurrently, its cybersecurity unit validated LayerQake post-quantum technology across three IBM quantum processors. This follows subsidiary Deliverz.AI surpassing 9,000 autonomous hospital missions at Sheba Medical Center.",
+    "chart_breakdown": "GIXI gapped up +46.5% in pre-market to $4.00 on 1.30M shares (0.5x float rotation on 2.47M public float), leading today's screener with explosive pre-market upside above key moving averages.",
+    "float_rotation_risk": "Low-Float Momentum (0.5x Rotation): With a public float of 2.47M shares, trading 1.30M shares pre-market represents ~53% float rotation. As an Israeli foreign private issuer with recent Form 6-K board governance alignment for Nasdaq rules, monitor for potential opening session profit-taking.",
+    "support_level": "$3.40 / $3.00",
+    "resistance_level": "$4.50 / $5.20",
+    "category": "AI / Tech / Hardware",
+    "catalyst_tag": "Hard News"
+  },
+  "BKYI": {
+    "catalyst_title": "S-1/A Warrant Resale Filing Adjustments (Dec 1 / Nov 20), Insider Buys & U.S. Casino / EMESA IAM Expansion",
+    "what_happened": "BIO-key International, Inc. (NASDAQ: BKYI) filed an exhibit-only Form S-1/A amendment on December 1, 2026 (updating its Nov 20 Amendment No. 2 resale registration covering up to 1,236,668 shares issuable upon $4.06 Armistice Capital warrants). Recent operational catalysts include a Nov 11 U.S. casino resort biometric IAM contract win, Q3 2026 software license revenue rising +39% YoY (89.3% gross margin, 8 new Middle East customers despite an overall Q3 revenue miss of $1.48M and -$4.01 EPS), and mid-to-late November open-market insider share purchases by CEO Michael DePasquale.",
+    "chart_breakdown": "BKYI gapped up +9.33% in pre-market trade from its $1.93 prior close (PM open $2.07, PM low $1.98, PM high $2.28, trading near $2.17) on 308.5k pre-market shares (0.2x float rotation on a 1.91M micro-float; 1.4x 10d RVOL).",
+    "float_rotation_risk": "Going-Concern Financing Need & 1.24M Warrant Resale Overhang: In its Q3 10-Q, management noted existing cash is insufficient for 12 months of operations, and the S-1/A registers 1,236,668 Armistice Capital warrant shares (exercisable at $4.06). Light 0.2x PM rotation requires regular-session volume confirmation above $2.28.",
+    "support_level": "$1.98 / $1.93 / $1.80",
+    "resistance_level": "$2.28 / $2.50 / $2.85",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Hard News"
+  },
+  "HTCO": {
+    "catalyst_title": "Technical Oversold Rebound on Micro-Float Ocean Freight Restructuring",
+    "what_happened": "High-Trend International Group rebounded off multi-month lows near $1.00 following an aggressive 23% single-session slide earlier in October. The ocean dry-bulk freight operator continues its corporate transformation with prior Singapore tax exemptions, though no new periodic reports or SEC filings were released during October.",
+    "chart_breakdown": "HTCO advanced +8.5% to $1.18 on 448k pre-market shares (0.1x float rotation on 3.97M float, 9.5x relative volume), testing overhead resistance near $1.28.",
+    "float_rotation_risk": "Low Float Technical Volatility: Light 0.1x turnover with absence of fresh fundamental filings leaves the stock susceptible to opening session fades and persistent downward drift.",
+    "support_level": "$1.05 / $0.98",
+    "resistance_level": "$1.28 / $1.45",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Technical Momentum"
+  },
+  "AKAN": {
+    "catalyst_title": "Micro-Float Telecom Pivot Momentum (First Towers & Fiber) vs. Form F-1 Convertible Offering Overhang",
+    "what_happened": "Akanda Corp. (NASDAQ: AKAN) continues volatile multi-session micro-float trading following its complete exit from legacy cannabis operations to focus on Mexican dark-fiber and telecom tower subsidiary First Towers & Fiber Corp. (900+ km network anchored by a 20-year Telefonica lease). Speculative flows remain elevated alongside an amended Form F-1 for a proposed $10M Series A convertible preferred stock offering, going-concern warnings ($9.7M working capital deficit, <$800k cash as of June 30, 2026), and Nasdaq stockholders' equity compliance pressure.",
+    "chart_breakdown": "AKAN gapped up +7.26% in pre-market trade from its $4.82 Nov 25 close (PM open $5.43, PM high $5.60, PM low $5.00, trading ~$5.13-$5.17) on ~303k-305k pre-market shares (0.1x float rotation on a 2.39M micro-float; 0.2x 10d relative volume) following its Nov 24-25 range of $3.24-$6.77.",
+    "float_rotation_risk": "Severe Dilution Overhang & Extreme Whipsaw Risk: On a 2.39M micro-float, amended Form F-1 convertible preferred/share registration overhang and going-concern deficits pose sharp gap-and-crap risk if $5.00/$4.82 support gives way.",
+    "support_level": "$5.00 / $4.82 / $4.20",
+    "resistance_level": "$5.60 / $6.00 / $6.77",
+    "category": "Compliance / Uplisting",
+    "catalyst_tag": "Technical / Financing Overhang"
+  },
+  "SDEV": {
+    "catalyst_title": "10% SKY Token Protocol Treasury Reserve ($180M+) & Form S-3/A 212M Resale Overhang",
+    "what_happened": "Stablecoin Development Corporation holds ~10% of the SKY token supply (2.32 billion tokens valued at over $180M) with active protocol staking yield. However, the company recently filed an amended Form S-3/A registering up to 212.87M common shares and warrant shares for resale from its private placement, following an extreme rally to $7.48 and subsequent 47% collapse.",
+    "chart_breakdown": "SDEV gained +6.4% to $1.10 on astronomical pre-market volume of 11.74M shares, generating an extraordinary 11.5x float rotation on its 1.02M micro-float.",
+    "float_rotation_risk": "Extreme Float Churn (11.5x) & 212M Resale Overhang: Churning over 11x the float pre-market coupled with massive resale registration overhang makes this name highly vulnerable to severe intraday slippage and sudden dump spikes.",
+    "support_level": "$0.95 / $0.85",
+    "resistance_level": "$1.30 / $1.55",
+    "category": "Crypto / Treasury",
+    "catalyst_tag": "Hard News"
+  },
+  "CLIK": {
+    "catalyst_title": "Record FY2026 Profit Turnaround (HK$14.6M Net Income vs Loss) & Active Shelf Dilution Freeze",
+    "what_happened": "Click Holdings released its Form 20-F annual report and CEO letter for fiscal year 2026, revealing total revenue surged +61.9% YoY to HK$135.2M alongside a decisive swing to profitability with HK$14.6M in net income (attributable to shareholders; diluted EPS HK$1.88) compared to a HK$7.9M net loss in FY2025. Nursing solutions grew 62.6% while Professional solutions rose 108.2%. Crucially, CEO Jeffrey Chan stated management does not intend to issue shares under its effective Form F-3 shelf registration at prevailing prices, emphasizing significant market undervaluation and removing immediate equity offering dilution overhang. The company is expanding its 'Care U' silver-economy platform.",
+    "chart_breakdown": "CLIK surged +19.29% in pre-market to $1.29 on 2.35M shares (89.1x relative volume; 0.3x float rotation on 7.44M float), breaking out through morning consolidation resistance.",
+    "float_rotation_risk": "Fresh Annual Turnaround & Shelf Dilution Freeze: Float turnover is ~32% on 7.44M float. While foreign small-caps carry inherent market volatility, management's explicit commitment against utilizing its Form F-3 shelf at current price levels drastically reduces near-term offering dilution risk.",
+    "support_level": "$1.15 / $1.02",
+    "resistance_level": "$1.48 / $1.75",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Hard News"
+  },
+  "RENT": {
+    "catalyst_title": "Major $3.88M Insider Buying & Rights Offering Backstop Settlement at $3.55",
+    "what_happened": "Rent the Runway surged after SEC Form 4 filings revealed substantial insider purchases and rights offering backstop settlements. STORY3 Capital Partners acquired 632,922 shares at $3.55 per share (~$2.25M), and 10% stakeholder CHS US Investments LLC acquired 458,245 shares at $3.55 (~$1.63M) under the $15M rights offering backstop framework, representing a large premium over prevailing market prices (~$2.30). This builds on strong Q2 operational momentum featuring record $97.7M revenue (+20.8% YoY) and adjusted EBITDA surging to $12.6M under newly appointed CEO Paige Thomas.",
+    "chart_breakdown": "RENT gapped up +31.35% to $2.30 in heavy pre-market trading with 9.89M shares exchanged—a 61.2x surge over normal 10-day volume. Buyers aggressively absorbed morning selling pressure near the $2.10 level.",
+    "float_rotation_risk": "Debt Overhang & Capital Structure: While insider accumulation at $3.55 provides strong fundamental backing, Rent the Runway carries substantial long-term debt (~$196M) relative to its ~$78M market cap. Watch for resistance near $2.60-$2.80 as short-term traders take profits into the insider-buying gap.",
+    "support_level": "$2.05 / $1.85",
+    "resistance_level": "$2.65 / $3.10",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Hard News"
+  },
+  "CLRO": {
+    "catalyst_title": "Low-Float Reverse Merger Squeeze (Vivani/Cortigent Closing Target) & Compliance Defense",
+    "what_happened": "ClearOne (CLRO) ignited an explosive pre-market momentum run as traders position ahead of the closing of its definitive reverse merger with Cortigent, Inc. (Vivani Medical subsidiary, NASDAQ: VANI). Post-merger, the combined enterprise will be renamed Cortigent Holdings, Inc. and trade as CRGT. Vivani receives 12.5M ClearOne shares, backed by a planned $10M-$15M Form S-1 unit offering. The company previously requested a Nasdaq Hearings Panel appeal regarding stockholders' equity compliance.",
+    "chart_breakdown": "CLRO surged +74.79% in pre-market trade to $3.41 on 6.58M shares. Pre-market volume represents an enormous 9.22x float turnover on an ultra-tight 713.8k micro-float (0.24x 10-day relative volume), crowning CLRO as today's #1 percentage gapper.",
+    "float_rotation_risk": "Severe Multi-Day Float Churn (9.2x) & Post-Merger Dilution: Rotating the micro-float over 9 times before market open signals extreme day-trader volatility. With 12.5M shares earmarked for merger consideration and an upcoming $10M-$15M equity financing, significant post-closing dilution overhang warrants strict stop-loss adherence.",
+    "support_level": "$3.00 / $2.65 / $2.20",
+    "resistance_level": "$3.85 / $4.50 / $5.20",
+    "category": "Biotech / Healthcare",
+    "catalyst_tag": "Hard News"
+  },
+  "TDIC": {
+    "catalyst_title": "Multi-Session Micro-Float Squeeze Continuation (499x RVOL, 3.3x PM Rotation) on Retail Momentum",
+    "what_happened": "Dreamland Limited (NASDAQ: TDIC) is extending its multi-session micro-float volatility run in pre-market trading on December 2, 2026, with no fresh corporate press release today. Following a +33.33% regular-session surge on Dec 1 (swinging from $1.46 to $2.65 and closing at $1.80), retail momentum scanners continue flagging its ultra-tight 656.4k public float, elevated short interest/borrow fees, late-November Schedule 13D/A insider ownership updates (>50% CEO-controlled), and earlier Trendic International AI image-library MoU.",
+    "chart_breakdown": "TDIC gapped +7.22% in pre-market trade from its $1.80 Dec 1 close (PM open $2.24, peaking at $2.48 before pulling back to a $1.91 low and stabilizing near $2.01 at 8:32 AM EST) on 2.18M pre-market shares (3.3x float rotation on a 656.4k float; 499.3x 10d RVOL following 26.79M shares traded on Dec 1).",
+    "float_rotation_risk": "Multi-Day Exhaustion & Severe Liquidity Reversal Risk: With no fresh fundamental news and 26.79M shares churned on Dec 1 alone (>40x float), TDIC exhibits classic low-float squeeze exhaustion dynamics. Already off its $2.48 PM high ($2.65 Dec 1 high), losing $1.91/$1.80 support could trigger a sharp unwind toward $1.46.",
+    "support_level": "$1.91 / $1.80 / $1.46",
+    "resistance_level": "$2.24 / $2.48 / $2.65",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Technical Momentum"
+  },
+  "ELPW": {
+    "catalyst_title": "US$300M (RMB 2 Billion) 3-Year Grid-Side Energy Storage Agreement & Phenomenal 25.7x Float Turnover",
+    "what_happened": "Elong Power Holding Limited (NASDAQ: ELPW) announced on November 5, 2026, that its subsidiary, Elong Power (Beijing) Co., Ltd., entered into a massive three-year cooperation framework agreement valued at a minimum of RMB 2 billion (~US$300 million) with a domestic grid-side independent energy storage developer. The partner will prioritize purchasing energy storage equipment from Elong Beijing, with the first definitive purchase contract (at least RMB 300 million / ~US$45 million) scheduled for execution in January 2027. This follows Elong's October $25.5M omnichannel distribution deal and strategic transition to an asset-light energy storage provider.",
+    "chart_breakdown": "ELPW surged +63.22% in pre-market to $2.51 on an astounding 21.97M shares. Against an ultra-tight micro-float of 854,287 shares, pre-market volume represents an incredible 25.7x float turnover (2,572%), establishing ELPW as the premier volume runner of the day.",
+    "float_rotation_risk": "Extreme Float Turnover (25.7x) & Morning Profit-Taking Whipsaw: Trading the entire float nearly 26 times before 09:30 AM indicates extreme algorithmic and day-trader churning. While the $300M grid deal provides fundamental catalyst validation, hyper-churn creates severe risk of an opening session flush if support at $2.20 fails.",
+    "support_level": "$2.20 / $1.85 / $1.50",
+    "resistance_level": "$2.90 / $3.50 / $4.20",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Hard News"
+  },
+  "PCLA": {
+    "catalyst_title": "Form 6-K Preferred Equity Conversion & Enterprise Wireless Mesh Platform Momentum",
+    "what_happened": "PicoCELA Inc. filed Form 6-K disclosures detailing corporate capital structure streamlining and the completion of preferred-to-common share exchanges following its initial public offering on Nasdaq. The Tokyo-based enterprise wireless mesh developer continues expanding its proprietary PicoCELA Backhaul Engine (PBE) and PCWL access point hardware deployments across industrial construction and enterprise facilities. Momentum buyers pushed the stock out of a multi-day consolidation band.",
+    "chart_breakdown": "PCLA jumped +32.77% in pre-market trade to $5.965 on 3.16M shares (0.33x float turnover on a 9.48M public float), staging an aggressive technical breakout through the $5.50 resistance pivot.",
+    "float_rotation_risk": "Breakout Volume Churn (0.3x) & Post-Split Capital Runway: Pre-market turnover is orderly at 0.33x float. PicoCELA continues to operate as an early-stage foreign private issuer with high expansion cash burn and preferred conversion overhang following its 1-for-30 reverse split earlier in the year. Immediate downside risk exists if momentum fades back below $5.20 support.",
+    "support_level": "$5.20 / $4.65 / $4.10",
+    "resistance_level": "$6.50 / $7.25 / $8.00",
+    "category": "AI / Tech / Hardware",
+    "catalyst_tag": "Hard News"
+  },
+  "WKHS": {
+    "catalyst_title": "$10M Sovereign AI Infrastructure Agreement & LOI for 150 Modular Data Center Systems",
+    "what_happened": "Workhorse Group executed a Manufacturing Spec Unit Purchase Agreement with UK-based sovereign AI infrastructure developer Rhaelm Holdings Limited to commercialize TerraPod modular data centers. Rhaelm will fund $10 million across three installments to build a full-scale TerraPod unit at Workhorse's Union City, Indiana facility. Concurrently, both parties signed an LOI targeting a definitive contract by Dec 31, 2026 for an initial order of 150 TerraPod systems, alongside rights of first refusal for future U.S. data center builds.",
+    "chart_breakdown": "WKHS gapped up +18.04% in pre-market trade to $2.55 on 1.05M shares with an extraordinary 10-day relative volume of 118.6x, staging a powerful breakout above its 20-period moving averages on a 2.60M float (0.40x float rotation).",
+    "float_rotation_risk": "Contract Structuring & Pivot Execution Overhang: The $10M commitment validates manufacturing capacity, but the 150-unit commercial order remains under a non-binding LOI subject to definitive documentation by year-end. Workhorse has historically faced EV commercialization headwinds; entering modular data center contract manufacturing provides a major catalyst but warrants caution around secondary dilution if capital needs expand.",
+    "support_level": "$2.30 / $2.05 / $1.80",
+    "resistance_level": "$2.85 / $3.25 / $3.80",
+    "category": "AI / Tech / Hardware",
+    "catalyst_tag": "Hard News"
+  },
+  "NRXP": {
+    "catalyst_title": "FDA Approval of Preservative-Free Ketamine (NRX-100) Ahead of GDUFA Goal Date",
+    "what_happened": "NRx Pharmaceuticals announced that the U.S. FDA officially approved its Abbreviated New Drug Application (ANDA) for Preservative-Free Ketamine (NRX-100) ahead of the scheduled November 10, 2026 GDUFA goal date. The formulation is free of toxic benzethonium chloride (BZT) preservatives and features validated room-temperature stability, enabling immediate commercial supply to alleviate severe nationwide hospital ketamine shortages. This milestone follows an $11.25M prime DARPA contract awarded earlier in the month.",
+    "chart_breakdown": "NRXP gapped up +12.59% to $2.66 on heavy pre-market volume of 4.10M shares (1.86x 10-day relative volume) on a 38.26M public float, breaking out on high-conviction institutional and biotech momentum buying.",
+    "float_rotation_risk": "Commercial Launch Execution & Float Absorption: NRXP carries a larger float (38.26M shares) resulting in an orderly 0.11x pre-market float turnover. FDA approval provides derisked regulatory clearance, but near-term performance will depend on commercial distribution scale and margin realization.",
+    "support_level": "$2.45 / $2.20 / $1.95",
+    "resistance_level": "$3.00 / $3.50 / $4.20",
+    "category": "Biotech / Pharma",
+    "catalyst_tag": "Hard News"
+  },
+  "PERI": {
+    "catalyst_title": "Definitive All-Cash Buyout by Affle 3iL at $11.70/Share ($420M Implied Equity Value) with 40-Day Go-Shop",
+    "what_happened": "Perion Network entered into a definitive merger agreement to be acquired by Affle 3iL Ltd. (subsidiary of Affle International) in an all-cash transaction valuing Perion at ~$420M. Shareholders will receive $11.70 per share in cash, a 34.5% premium over its prior closing price. The agreement includes a 40-day 'go-shop' window expiring December 11, 2026, permitting Perion to solicit alternative buyout offers before closing expected in early 2027.",
+    "chart_breakdown": "PERI jumped +31.17% in pre-market trade to $8.70 on 639.5k shares, narrowing the spread toward the $11.70 buyout price. With an institutional float of 36.41M shares, pre-market float rotation was orderly at 0.02x.",
+    "float_rotation_risk": "M&A Arbitrage Spread & Regulatory Approvals: Downside is buffered by the $11.70 cash floor, while upside is capped unless a superior bidding war emerges during the 40-day go-shop window through Dec 11. Low small-cap dilution risk, but cross-border regulatory approvals apply.",
+    "support_level": "$8.40 / $8.00 / $7.50",
+    "resistance_level": "$9.50 / $10.50 / $11.70",
+    "category": "M&A / Buyout",
+    "catalyst_tag": "Hard News"
+  },
+  "ELAB": {
+    "catalyst_title": "Sponsored SPAC (NSAI) Definitive Business Combination Agreement with Nuclea Energy (Micro Modular Reactors)",
+    "what_happened": "PMGC Holdings Inc. (d/b/a NorthStrive Holdings) announced that its sponsored SPAC vehicle, NorthStrive Acquisition Corp. I (Nasdaq: NSAI), entered into a definitive business combination agreement with Nuclea Energy Inc., a next-generation nuclear technology leader developing Morpheus Micro Modular Reactors (MMR) and nuclear fuel recycling solutions (via its pending acquisition of Moltex). ELAB's subsidiary NorthStrive Sponsor I LLC is the founding sponsor of NSAI.",
+    "chart_breakdown": "ELAB surged +7.69% in pre-market trade to $2.60 on colossal volume of 8.00M shares. Against an ultra-tight float of 809.58k shares, this represents a staggering 9.89x float turnover (~990% rotation), making ELAB the top volume churn runner of the morning.",
+    "float_rotation_risk": "Extreme Float Turnover (9.9x) & Reverse-Split / Dilution Overhang: Rotating the float nearly 10 times in early hours signals extreme algorithmic and retail speculation. While the Nuclea Energy modular nuclear deal provides high-conviction thematic energy momentum, ELAB is an ultra micro-cap ($2.1M cap) holding company with a history of reverse splits (1-for-10 in Aug 2026), creating severe risk of secondary financing into volume surges.",
+    "support_level": "$2.40 / $2.15 / $1.85",
+    "resistance_level": "$2.95 / $3.40 / $4.00",
+    "category": "AI / Tech / Energy",
+    "catalyst_tag": "Hard News"
+  },
+  "RDAC": {
+    "catalyst_title": "Mutual Termination of HZJL Cayman / Xpand Boom Merger Agreement (Zero Penalty) & Active Alternative Target Search Ahead of Nov 15 Deadline",
+    "what_happened": "Rising Dragon Acquisition Corp. (NASDAQ: RDAC) announced on November 3, 2026, that it mutually agreed with HZJL Cayman Limited to terminate their Agreement and Plan of Merger originally entered into in January 2025 (which would have combined RDAC with Xpand Boom Technology Inc. and Xpand Boom Solutions Inc.). The termination agreement took effect October 30, 2026, with no termination fees for either party and a mutual release of claims. RDAC reaffirmed that it is continuing its search for an alternative initial business combination target within the timeframe allowed by its governing documents, following sponsor-funded extension notes targeting November 15, 2026.",
+    "chart_breakdown": "RDAC surged +120.1% in pre-market trade from its $5.10 close to cross above $11.00 (tapping an intraday high of $13.69) on heavy volume of 4.13M shares. Pre-market volume represents an intense 2.37x float turnover (~237% rotation) against its ultra-tight 1.74M public float, breaking out into multi-month highs on extreme momentum squeeze mechanics.",
+    "float_rotation_risk": "Extreme Micro-Float Turnover (2.37x) & Impending SPAC Liquidation / Charter Deadline: While removing the legacy merger clears the slate for alternative acquisition speculation or trust value re-rating, RDAC faces an impending charter deadline (November 15, 2026). With the entire float turned over more than 2.3 times in early hours, algorithmic and retail churn creates extreme whipsaw risk. Trailing stops and strict profit harvesting are critical.",
+    "support_level": "$10.00 / $9.20 / $8.00",
+    "resistance_level": "$11.50 / $12.50 / $13.70",
+    "category": "Compliance / Uplisting",
+    "catalyst_tag": "Hard News"
+  },
+  "CRE": {
+    "catalyst_title": "Completed 100% Cash Acquisition of LingXpert Language Services ($800k) to Expand IPO & Corporate Translation Footprint",
+    "what_happened": "Cre8 Enterprise Limited (NASDAQ: CRE) announced on November 3, 2026, that its wholly-owned subsidiary Cre8 Incorporation Limited completed the acquisition of 100% of LingXpert Language Services Limited for $800,000 in cash, fully funded via bank transfer and closed November 2, 2026. LingXpert is an established Hong Kong translation provider operating since 2011. The acquisition directly bolsters Cre8's in-house financial printing, compliance, and translation capacity for HKEX IPO listings and corporate client engagements.",
+    "chart_breakdown": "CRE gapped up +15.4% in pre-market trade to $2.50 (spiking to a session high of $3.43) on 267k+ shares. Pre-market volume represents 0.24x float turnover on a tight 1.10M public float, stabilizing above the key $2.40 consolidation base.",
+    "float_rotation_risk": "Micro-Cap Valuation ($5M Mkt Cap) & Liquidity Fade Risk: CRE is an ultra micro-cap service firm. While the $800k cash buyout adds accretive operational capability with no debt, early volume surges often see retracements as momentum fades back into regular trading hours. Defending the $2.35-$2.40 support shelf is necessary to prevent an intraday gap-fill.",
+    "support_level": "$2.35 / $2.15 / $1.90",
+    "resistance_level": "$2.85 / $3.20 / $3.45",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Hard News"
+  },
+  "FTCI": {
+    "catalyst_title": "Q3 2026 Earnings Beat, $640M Backlog & Projected Q1 2027 Adjusted EBITDA Breakeven with Sequential Guidance Surge",
+    "what_happened": "FTC Solar (NASDAQ: FTCI) reported Q3 2026 financial results on November 4, 2026, delivering revenue of $32.8M (+25.4% QoQ, +26.1% YoY) and an improved non-GAAP EPS loss of -$0.44, beating consensus expectations. Management guided Q4 2026 revenue of $44M-$52M (~46% sequential growth at midpoint) and outlined a clear path to achieve positive Adjusted EBITDA by Q1 2027. Project backlog remains robust at ~$640M with international expansion spanning India (Tata Power Solar), Australia, and Europe (Brookfield/Evren). Third-party testing by DNV also validated industry-leading 81 labor hrs/MW tracker installation speed.",
+    "chart_breakdown": "FTCI spiked +12.35% in pre-market trade to $1.45 on massive volume of 19.74M shares (1.58x 10-day rel vol). Pre-market volume exceeded the entire 12.80M public float (1.54x float rotation / ~154% turnover), establishing FTCI as the premier volume churn runner of the morning.",
+    "float_rotation_risk": "1.54x Float Rotation & Solar Capex Margin Recovery: While near-term balance sheet stability was aided by an October 2026 credit amendment deferring a $5M principal repayment to March 2027 and eliminating 2026 EBITDA covenants, low-priced solar hardware names face opening dump risk and potential warrant/ATM dilution into volume surges. Key resistance lies ahead at prior breakdown levels.",
+    "support_level": "$1.30 / $1.15 / $1.00",
+    "resistance_level": "$1.65 / $1.90 / $2.20",
+    "category": "AI / Tech / Hardware",
+    "catalyst_tag": "Hard News"
+  },
+  "SEGG": {
+    "catalyst_title": "Delinquent Q2 10-Q Cured with 1,500% YoY Revenue Jump ($3.23M via Veloce) vs Restatements & Delisting Appeal",
+    "what_happened": "Sports Entertainment Gaming Global (NASDAQ: SEGG, formerly Lottery.com) filed its delayed Q2 2026 Form 10-Q on November 2, 2026, resolving its immediate filing delinquency under Nasdaq Rule 5250(c)(1). Q2 revenue surged over 1,500% YoY to $3.23M (up from $192k) reflecting the first full quarter of Veloce Media Group (gaming/esports/motorsports) operations. However, the filing revealed that financial statements from 2021-2022 cannot be relied upon due to an internal probe into a $9M legacy circular scheme, accompanied by an active appeal before the Nasdaq Hearings Panel and a going concern notice citing a $292.8M accumulated deficit.",
+    "chart_breakdown": "SEGG rose +11.27% in pre-market trade to $2.13 on 736.5k shares (1.06x 10-day rel vol), turning over 0.23x of its 3.14M float following a high-volume prior session (3.79M shares) that drove a +10.36% advance.",
+    "float_rotation_risk": "Accounting Restatement Shock & Delisting Panel Hearing: While the revenue surge demonstrates commercial pivot toward digital sports media, the restatement of multi-year audits, toxic financing conversions (Alumni Capital), and unresolved Nasdaq delisting proceedings represent severe headline vulnerability and fast fade risk.",
+    "support_level": "$1.95 / $1.72 / $1.50",
+    "resistance_level": "$2.45 / $2.85 / $3.30",
+    "category": "Compliance / Uplisting",
+    "catalyst_tag": "Hard News"
+  },
+  "DFDV": {
+    "catalyst_title": "Treasury Reaches 2.60M SOL, Preferred Dividend (CHAD) Raised to 14.0%, and Q3 Earnings Slated for Nov 12",
+    "what_happened": "DeFi Development Corp. (NASDAQ: DFDV) announced via Form 8-K on November 2, 2026, that its corporate crypto treasury surpassed 2,600,948 SOL following systematic acquisitions, reinforcing its corporate strategy around Solana staking and infrastructure. Concurrently, the company bumped the annualized dividend on its Variable Rate Series C Perpetual Preferred Stock (NASDAQ: CHAD) from 13.00% to 14.00% ($1.40/share). Furthermore, DFDV scheduled its Q3 2026 earnings release and executive video presentation for November 12, 2026.",
+    "chart_breakdown": "DFDV gained +7.67% in pre-market trade to $3.26 on 319.0k shares (0.88x 10d rel vol), consolidating above the $3.10 support base on a 24.85M share float (0.01x float turnover).",
+    "float_rotation_risk": "Crypto Treasury Beta & 14% Preferred Dividend Drag: As a corporate balance-sheet proxy for Solana, DFDV is susceptible to crypto market volatility. Additionally, maintaining a 14% yield on Series C preferred stock creates perpetual cash-flow commitments that may constrain working capital.",
+    "support_level": "$3.05 / $2.80 / $2.50",
+    "resistance_level": "$3.55 / $3.90 / $4.25",
+    "category": "Crypto / Treasury",
+    "catalyst_tag": "Hard News"
+  },
+  "CHSN": {
+    "catalyst_title": "Multi-Session Short Squeeze Continuation Post-Share Capital Consolidation Approval (1-for-100 Reverse Split)",
+    "what_happened": "Chanson International erupted in a violent multi-day momentum squeeze following an extraordinary general meeting (Form 6-K, late Oct 2026) where shareholders approved a major conditional share capital reorganization and 1-for-100 reverse share consolidation. The stock exploded +241.2% in the prior session on an extraordinary 90.8M+ shares of volume (trading its ~2.1M float over 43 times). Into November 4, retail and algorithmic short-covering drove pre-market continuation above the $3.30-$3.80 zone on 3.26M+ shares (11.8x relative volume).",
+    "chart_breakdown": "CHSN jumped +13.31% in pre-market trade to $3.38 (spiking toward $4.00) on 3.26M shares (11.8x 10-day rel vol), executing a 1.56x pre-market float turnover on its 2.09M public float.",
+    "float_rotation_risk": "Extreme Multi-Day Float Churn (43x+ prior day, 1.56x PM) & Reverse Split Overhead: Churning the public float tens of times across 48 hours indicates pure day-trader momentum and retail speculation. The pending 1-for-100 reverse share consolidation and weak underlying retail bakery fundamentals create catastrophic dump/fade risk once momentum exhausts.",
+    "support_level": "$3.00 / $2.40 / $1.80",
+    "resistance_level": "$4.15 / $4.80 / $5.50",
+    "category": "Compliance / Uplisting",
+    "catalyst_tag": "Hard News"
+  },
+  "ARQ": {
+    "catalyst_title": "Q3 2026 Earnings Beat: Record $38.2M Revenue, Net Income Turnaround to $2.5M, +71% EBITDA & Raised Guidance",
+    "what_happened": "Arq, Inc. (NASDAQ: ARQ) reported Q3 2026 financial results after market close on November 4, 2026, beating consensus with record revenue of $38.2M (+9% YoY) fueled by higher powdered activated carbon (PAC) sales volumes. Net income turned positive to $2.5M ($0.06/share) vs -$0.9M loss in Q3 2025. Adjusted EBITDA surged 71% YoY to $8.8M (10th consecutive positive quarter), and gross margins expanded 1,100 bps to 39.7%. Management raised the low end of full-year 2026 Adjusted EBITDA guidance to $19M-$20M (from $17M-$20M) and reaffirmed $120M-$125M revenue, exiting Q3 with $19.1M in cash.",
+    "chart_breakdown": "ARQ gapped up +27.03% in pre-market to $1.85 on 2.26M shares (2.8x 10-day relative volume), pushing through multi-week resistance levels on 0.07x float turnover across its 31.81M public float.",
+    "float_rotation_risk": "Higher Float Dampener & Corbin Facility Idle Cost: With a 31.8M public float, ARQ possesses institutional liquidity rather than volatile low-float mechanics. While fundamentally the cleanest earnings play of the morning, lack of micro-float squeeze dynamics limits multi-bagger intraday velocity.",
+    "support_level": "$1.70 / $1.55 / $1.40",
+    "resistance_level": "$2.05 / $2.30 / $2.65",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Hard News"
+  },
+  "VRAX": {
+    "catalyst_title": "Multi-Session Expansion Post-China ImmuneSelect Distribution Deals & Q3 T-Cell Diagnostic Roadmap",
+    "what_happened": "Virax Biolabs Group (NASDAQ: VRAX) continued its high-volume upward trajectory following late October agreements where China subsidiary Shanghai Xitu Consulting secured distribution deals with AmyJet Scientific, Jiangsu Real-Gen Biotech, and Zhixi Biotechnology for its ImmuneSelect research-use-only immune profiling platform. An updated Q3 investor presentation further highlighted commercialization steps for its T-cell diagnostic platform targeting chronic inflammation, post-acute infection syndromes, and Long COVID.",
+    "chart_breakdown": "VRAX advanced +8.33% in pre-market to $1.20 (spiking between $1.11 and $1.58 intraday) on 1.49M shares, representing an explosive 421.1x relative volume surge and 1.11x float rotation on its 1.34M share micro-float.",
+    "float_rotation_risk": "Micro-Float Dilution & Micro-Cap Cash Runway: Rotating the float over 1.1x in pre-market on 421x relative volume provides explosive fuel, but micro-cap biotech fundamentals ($1.6M market cap) create constant risk of warrant exercises or registered direct equity raises into volume.",
+    "support_level": "$1.10 / $0.98 / $0.85",
+    "resistance_level": "$1.40 / $1.65 / $1.95",
+    "category": "Biotech / Pharma",
+    "catalyst_tag": "Hard News"
+  },
+  "BIRD": {
+    "catalyst_title": "Enterprise AI Infrastructure Pivot, WEKA Technology High-Performance Storage Partnership & Nov 17 Q3 Earnings",
+    "what_happened": "Smartbird, Inc. (NASDAQ: BIRD) continued its enterprise repositioning after pivoting from its legacy footwear business into an AI infrastructure-as-a-service (IaaS) and GPU cluster provider under CEO Nadia Carlsten. The company recently expanded its partnership with WEKA Technology to deliver high-performance data storage for private AI enterprise workloads, heading into its scheduled Q3 earnings release on November 17, 2026.",
+    "chart_breakdown": "BIRD rose +7.98% in pre-market to $1.63 on 340.9k shares (1.04x relative volume), maintaining price above its $1.55 baseline on a 6.49M public float (0.05x turnover).",
+    "float_rotation_risk": "Pivoting Business Model Evaluation & Low Pre-Market Velocity: Float rotation is light at 0.05x. Market participants remain cautious as the company shifts from retail to AI infrastructure, meaning follow-through depends on sustained institutional volume during regular market hours.",
+    "support_level": "$1.52 / $1.40 / $1.25",
+    "resistance_level": "$1.85 / $2.10 / $2.40",
+    "category": "AI / Tech / Hardware",
+    "catalyst_tag": "Hard News"
+  },
+  "SMX": {
+    "catalyst_title": "2.8:1 Reverse Stock Split Set for Nov 9, 2026, Gold Supply Chain Traceability Tech & Digital Material Passports",
+    "what_happened": "SMX (Security Matters) Public Limited Company (NASDAQ: SMX) announced on November 4, 2026, that a 1-for-2.8 (2.8:1) reverse stock split of its ordinary shares will take effect on Monday, November 9, 2026, to regain Nasdaq minimum bid compliance, reducing outstanding ordinary shares from ~2.5M to ~897,717. Simultaneously, SMX highlighted commercial momentum for its molecular-marking Digital Material Passport platform across gold supply chains and domestic manufacturing circularity.",
+    "chart_breakdown": "SMX gained +7.47% in pre-market to $1.18 on 1.30M shares (3.5x 10-day relative volume), achieving a 1.48x float turnover on its ultra-tight 880k share float.",
+    "float_rotation_risk": "Pending Reverse Split Dynamics & Micro-Float Squeeze Volatility: A 1.48x float rotation in pre-market demonstrates rapid churn ahead of the Nov 9 corporate action. Reverse splits carry notorious volatility with short squeeze spikes followed by post-split financing dilution.",
+    "support_level": "$1.05 / $0.90 / $0.78",
+    "resistance_level": "$1.35 / $1.60 / $1.90",
+    "category": "Compliance / Uplisting",
+    "catalyst_tag": "Hard News"
+  },
+  "CIIT": {
+    "catalyst_title": "FY2026 Financial Results: Revenue Jumps +53.5% to $14.24M Driven by Global Mineral Trading Pivot & 23.6x Float Turnover",
+    "what_happened": "Tianci International, Inc. (NASDAQ: CIIT) released its audited financial results for the fiscal year ended July 31, 2026, delivering total revenue of $14.24 million, up +53.5% YoY compared to $9.28 million in FY2025. Growth was accelerated by the company's strategic pivot into global mineral trading (chrome and manganese ore), which generated $4.41 million (roughly 31% of total revenue) at significantly higher gross margins (7.43%) than its legacy logistics and freight services (2.29%). To offset Southeast Asian shipping rate headwinds, management is aggressively expanding long-distance international shipping and commodity trading.",
+    "chart_breakdown": "CIIT surged +76.06% in pre-market trade from $1.55 to a high of $3.14 before consolidating around $2.55-$2.65 on 17.19M shares (964.7x 10-day relative volume). Against an ultra-tight micro-float of 729,325 shares, this volume represents an extraordinary 23.6x float turnover (2,357%), establishing CIIT as the top pre-market momentum runner.",
+    "float_rotation_risk": "Extreme Float Turnover (23.6x) & Micro-Cap Churn Risk: Rotating the float over 23 times before 09:30 AM indicates heavy algorithmic day-trader churning. Given the micro-cap valuation ($1.5M cap) and foreign logistics profile, failing to hold the $2.50 consolidation shelf creates severe risk of an opening session liquidity flush.",
+    "support_level": "$2.50 / $2.20 / $1.85",
+    "resistance_level": "$2.75 / $3.14 / $3.50",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Hard News"
+  },
+  "VSA": {
+    "catalyst_title": "Form 6-K: Closing of $125M Private Placement (125 Billion Shares at $0.001) & 4.2x Float Turnover",
+    "what_happened": "VisionSys AI Inc. (NASDAQ: VSA) announced in an SEC Form 6-K filing the closing of a major private placement transaction. The company issued 125,000,000,000 Class A ordinary shares at a revised purchase price of US$0.001 per share, raising aggregate gross proceeds of $125,000,000 payable in fiat currency or cryptocurrencies at the company's discretion. While providing substantial capital runway, the 125 billion share issuance creates unprecedented structural share dilution overhang.",
+    "chart_breakdown": "VSA jumped +37.66% in pre-market trade from $1.54 to a high of $2.64 before establishing a base between $2.00 and $2.15 on 11.55M shares. Pre-market volume represents a 4.2x float turnover (418%) against its 2.76M share public float.",
+    "float_rotation_risk": "Hyper-Dilution Mechanics & Reverse-Split Overhang: While algorithms reacted enthusiastically to the headline '$125M raise', issuing 125 billion shares at $0.001 represents immense dilution against a 2.76M public float. The stock faces acute risk of post-spike liquidation and eventual corporate share consolidation (reverse split). A breakdown below $2.00 could spark a fast retracement toward $1.80.",
+    "support_level": "$2.00 / $1.80 / $1.54",
+    "resistance_level": "$2.40 / $2.64 / $3.00",
+    "category": "AI / Tech / Hardware",
+    "catalyst_tag": "Hard News"
+  },
+  "OMH": {
+    "catalyst_title": "SEC Form 3 Ownership Filing Under 'Ohmyswift Ltd' Identity, CFO Transition & 2.11M Low-Float Momentum",
+    "what_happened": "Ohmyhome Limited (NASDAQ: OMH, transitioning to Ohmyswift Ltd following its BVI redomicile) recorded an SEC Form 3 Initial Statement of Beneficial Ownership filing on November 30, 2026 (reporting person Chan Chee Leong), extending volatile multi-session trading after its November 24 Form 6-K CFO transition (appointing Lau Ngee Thian). Following its 1-for-50 reverse split and mid-2026 brokerage divestment, OMH remains a thin 2.11M float momentum vehicle with active Rule 424(b)(5) / $300M shelf registration overhang.",
+    "chart_breakdown": "OMH gapped up +4.53% in pre-market from its $4.64 Nov 27 close (PM open $5.18, hitting a PM high of $5.25 before pulling back toward $4.78 at 8:30 AM EST) on 383.1k pre-market shares (0.2x float rotation on a 2.11M public float; 0.4x 10-day relative volume) after gaining +14.57% on 3.65M shares in the prior regular session.",
+    "float_rotation_risk": "Shelf Registration Overhang & Thin-Float Whipsaw Risk: Despite a compact 2.11M share float and 0.18x pre-market turnover, OMH carries ongoing operating losses, an active up-to-$300M shelf registration with Rule 424(b)(5) prospectus flexibility, and a history of LULD volatility halts if $4.64 support breaks.",
+    "support_level": "$4.64 / $4.35 / $4.05",
+    "resistance_level": "$5.10 / $5.25 / $5.80",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Hard News"
+  },
+  "CKX": {
+    "catalyst_title": "$1 Billion Cash Investment Led by Brad Jacobs (JPE II), CEO Takeover for M&A Roll-Up & $10.13/Share Cash Special Dividend",
+    "what_happened": "CKX Lands, Inc. (NYSE American: CKX) entered into a definitive agreement with serial industrial consolidator Brad Jacobs and Jacobs Private Equity II (JPE), alongside co-investors, for a landmark $1.0 billion cash equity investment to acquire majority control and transform CKX into a premier public M&A roll-up platform. Brad Jacobs will become Chairman and CEO upon closing. Concurrently, CKX declared a massive $20.8 million cash special dividend ($10.1312 per share) to stockholders of record, representing almost the entire pre-announcement share price, alongside Delaware reincorporation and a 4.174-to-1 reverse split.",
+    "chart_breakdown": "CKX erupted +61.92% in pre-market trade to $10.37 on 1.17M shares, rotating 0.9x of its tight 1.28M public float as market participants price in the transformational $1B capital infusion and $10.13/share cash distribution.",
+    "float_rotation_risk": "Deal Closing & Shareholder Approval Horizon: High fundamental backing provided by the $10.1312/share cash dividend floor and institutional backing from Jacobs Private Equity. Primary trading risk stems from regulatory/stockholder closing conditions expected in early 2027 and spread compression toward announced terms.",
+    "support_level": "$9.80 / $9.20 / $8.50",
+    "resistance_level": "$11.50 / $13.00 / $15.00",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Hard News"
+  },
+  "EDSA": {
+    "catalyst_title": "Exclusive Japan Paridiprubart License with KYORIN ($12M Upfront, Up to $134M Milestones + Royalties) & ATM Termination",
+    "what_happened": "Edesa Biotech, Inc. (Nasdaq: EDSA) executed an exclusive collaboration and licensing agreement with Japan's KYORIN Pharmaceutical Co., Ltd. for the development and commercialization of paridiprubart (monoclonal antibody for ARDS) in Japan. Edesa receives $12.0 million upfront, up to $134.0 million in development/sales milestone payments, plus tiered double-digit royalties, with Kyorin fully funding all Japanese clinical and regulatory operations. In tandem, Edesa notified H.C. Wainwright of the immediate termination of its At-The-Market (ATM) equity sales facility, while CEO Dr. Par Nijhawan presents today at the Guggenheim Healthcare Innovation Conference.",
+    "chart_breakdown": "EDSA surged +23.60% in pre-market trade to $2.14 on massive liquidity exceeding 8.52M shares (0.7x float turnover on 11.69M float), breaking decisively out of its base with strong volume confirmation.",
+    "float_rotation_risk": "Float Rotation & Clinical Pipeline Execution: Trading 8.52M shares pre-market validates heavy institutional and retail interest. Termination of the ATM offering removes an immediate dilution overhang, though longer-term capital requirements for non-Japan clinical trials remain a factor.",
+    "support_level": "$1.95 / $1.80 / $1.65",
+    "resistance_level": "$2.35 / $2.60 / $3.00",
+    "category": "Biotech / Pharma",
+    "catalyst_tag": "Hard News"
+  },
+  "SEAT": {
+    "catalyst_title": "Comprehensive Balance Sheet Recapitalization TSA ($232M Net Debt Reduction & Debt-to-Equity Swap)",
+    "what_happened": "Vivid Seats entered into a Transaction Support Agreement (TSA) with major term loan lenders for a comprehensive balance sheet recapitalization. The transaction eliminates approximately $232M in net debt through an exchange of $273M in secured term loans for ~45.8M newly issued Class A common shares (lenders will own ~80% of equity, existing shareholders retain ~20%), provides $66M in new first-lien funding, and extends remaining loan maturities out to 2032.",
+    "chart_breakdown": "SEAT exploded +96.88% in pre-market trade to $1.97 on massive volume of 58.0M shares (15.5x float turnover on a 3.75M public float), trading at an astronomical 621.9x relative volume as short sellers scramble amid debt restructuring news.",
+    "float_rotation_risk": "Massive Future Dilution from Debt Swap & Extreme Turnover: While cutting $232M debt eliminates near-term bankruptcy risk, issuing 45.8M new shares severely dilutes existing equity (~80% lender ownership). With float rotating 15.5 times pre-market, expect violent intraday volatility and aggressive profit-taking at higher resistance bands.",
+    "support_level": "$1.65 / $1.42 / $1.20",
+    "resistance_level": "$2.15 / $2.50 / $2.90",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Hard News"
+  },
+  "INHD": {
+    "catalyst_title": "BVI Reincorporation Merger with Inno BVI as EverCircle Holdings Inc. (Form 8-K)",
+    "what_happened": "Inno Holdings entered into an Agreement and Plan of Merger to redomicile its corporate jurisdiction from Texas to the British Virgin Islands by merging with subsidiary Inno BVI under the new corporate identity EverCircle Holdings Inc. All outstanding common shares convert on a 1-for-1 basis into Class A ordinary shares. The corporate restructuring triggered an intense after-hours and pre-market short squeeze on an ultra-tight 2.49M share float.",
+    "chart_breakdown": "INHD rallied +36.52% in pre-market trade to $3.11 with 8.04M shares traded (3.2x float turnover), trading at 32.5x relative volume average and breaking out of its post-reverse-split multi-week base.",
+    "float_rotation_risk": "Ultra-Low Float Reincorporation Squeeze & Historical Reverse-Split Overhead: Operating with only 2.49M shares in the float, INHD is prone to sharp pump-and-dump mechanics. The redomiciling does not change operational fundamentals, leaving the stock vulnerable to fast intraday retracements if volume wanes below $2.80 support.",
+    "support_level": "$2.80 / $2.40 / $2.05",
+    "resistance_level": "$3.50 / $4.00 / $4.50",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Hard News"
+  },
+  "GMM": {
+    "catalyst_title": "Anthropic Nasdaq IPO (ANT) Hype & Indirect AI Investment Exposure",
+    "what_happened": "Global Mofy AI surged on heavy speculative retail flow surrounding Anthropic's high-profile Nasdaq IPO debut (trading as ANT). Traders targeted GMM as an AI proxy runner due to the company's previously disclosed indirect investment in Anthropic via a fund subscription in September 2026, driving massive speculative volume into the name.",
+    "chart_breakdown": "GMM gapped up +22.57% in pre-market trade to $1.80 on 13.66M shares (1.4x float turnover on a 9.53M share float), holding gains well above the $1.50 intraday breakout level.",
+    "float_rotation_risk": "Sympathy Hype vs Severe Dilution Overhang: GMM is moving primarily as an indirect sympathy play on Anthropic. Fundamental overhang remains substantial given prior discounted offerings ($0.22/share) and ongoing operational losses. High risk of sharp afternoon fade once initial market euphoria cools.",
+    "support_level": "$1.55 / $1.35 / $1.15",
+    "resistance_level": "$2.05 / $2.40 / $2.85",
+    "category": "AI / Tech / Hardware",
+    "catalyst_tag": "Technical / Sympathy"
+  },
+  "MRKR": {
+    "catalyst_title": "Awarded $16.2M CPRIT Non-Dilutive Grant for MT-601 Phase 2 APOLLO Lymphoma Study",
+    "what_happened": "Marker Therapeutics was awarded a non-dilutive $16.2 million Product Development Research grant from the Cancer Prevention and Research Institute of Texas (CPRIT). The competitive grant fully funds clinical progress for lead multi-antigen recognizing T-cell therapy MT-601 (neldaleucel) in the Phase 2 APOLLO trial for relapsed/refractory large B-cell lymphoma patients who progressed after CD19 CAR-T therapy.",
+    "chart_breakdown": "MRKR jumped +19.55% in pre-market trade to $1.50 on 1.79M shares (275.4x 10-day relative volume), demonstrating institutional biotech accumulation and breaking cleanly above the $1.35 resistance shelf.",
+    "float_rotation_risk": "Non-Dilutive Runway with Typical Biotech Volatility: The $16.2M grant provides critical non-dilutive runway, minimizing near-term financing risk. While clinical biotechs carry binary development risks, historically biotech catalysts present the highest retention and lowest critical dump rates in momentum cohorts.",
+    "support_level": "$1.38 / $1.25 / $1.10",
+    "resistance_level": "$1.68 / $1.95 / $2.25",
+    "category": "Biotech / Pharma",
+    "catalyst_tag": "Hard News"
+  },
+  "HIHO": {
+    "catalyst_title": "Q2 Net Sales +107%, $7.0M Strategic Investment, $0.43 Special Dividend & OEM Spin-Off",
+    "what_happened": "Highway Holdings reported blowout Q2 fiscal 2027 results with net sales leaping 107% YoY to $2.44M and gross profit surging 201% to $907k (37.2% margin), returning to operating profitability. Concurrently, the company closed a $7.0M strategic investment with activist David Lazar (appointed CEO), declared a massive $0.43228/share special cash dividend ($2.0M payout; record Nov 27, payable Nov 30), and initiated a pro-rata spin-off of its legacy manufacturing operations to the OTC market.",
+    "chart_breakdown": "HIHO advanced +4.35% in pre-market trade to $1.71 on 371k shares (0.1x float turnover on a 3.23M float), establishing firm base support as market digests the dividend and restructuring terms.",
+    "float_rotation_risk": "Lazar Preferred Conversion Concentration & Ex-Dividend Cliff: David Lazar's convertible preferred stake will equate to ~95% diluted control. The special cash dividend of $0.43 represents ~25% of the current stock price, creating high dividend-capture volatility and an automatic price adjustment following the November 27 record date.",
+    "support_level": "$1.60 / $1.45 / $1.30",
+    "resistance_level": "$1.85 / $2.05 / $2.35",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Hard News"
+  },
+  "SVRE": {
+    "catalyst_title": "Software-Only Driver Safety Platform Global Launch & Post-Q3 Earnings Volatility",
+    "what_happened": "SaverOne 2014 Ltd. (NASDAQ: SVRE) gapped up +12.4% in pre-market trade to $1.12 on 742k shares following post-earnings volatility and commercial momentum for its newly launched software-only driver distraction prevention platform. The transition away from dedicated hardware enables direct OEM integration and mobile fleet deployments, expanding its addressable safety market across international logistics fleets.",
+    "chart_breakdown": "SVRE advanced +12.4% in pre-market to $1.12 with 742k shares traded, attempting a decisive technical breakout above the $1.00 psychological resistance shelf.",
+    "float_rotation_risk": "Micro-Cap Speculation & ADS Foreign Issuer Friction: Low-float Israeli foreign private issuer mechanics create choppy liquidity and wide spreads. Sustained volume is required to hold $1.00 support.",
+    "support_level": "$1.00 / $0.92 / $0.85",
+    "resistance_level": "$1.25 / $1.40 / $1.65",
+    "category": "AI / Tech / Hardware",
+    "catalyst_tag": "Hard News"
+  },
+  "CRVO": {
+    "catalyst_title": "Pre-Market Bid Recovery on Micro-Float Bio-Neurology Pipeline",
+    "what_happened": "CervoMed Inc. (NASDAQ: CRVO) rose +12.8% to $1.33 on 124k pre-market shares, staging an oversold technical bounce in its clinical-stage pipeline targeting degenerative neurological disorders.",
+    "chart_breakdown": "CRVO gapped up +12.8% to $1.33 on 124k shares (sub-250k liquidity threshold), testing the $1.35-$1.40 resistance pocket.",
+    "float_rotation_risk": "Sub-Threshold Liquidity & Financing Burn: Trading volume remains below the 250k pre-market momentum threshold, leaving the stock subject to wide spreads and low execution reliability.",
+    "support_level": "$1.15 / $1.05",
+    "resistance_level": "$1.45 / $1.65",
+    "category": "Biotech / Pharma",
+    "catalyst_tag": "Technical Momentum"
+  },
+  "RSSS": {
+    "catalyst_title": "All-Cash Acquisition by KnowledgeWorks Global (CJK Group) at $3.25/Share (52% Premium)",
+    "what_happened": "Research Solutions entered into a definitive agreement to be acquired by KnowledgeWorks Global Ltd. (KGL), a portfolio company of CJK Group, in an all-cash transaction at $3.25 per share (representing a 52% premium to its previous close). The transaction has been unanimously approved by the Board and is expected to close in Q1 2027, following a record $1.0M enterprise Scite agreement and Q1 FY2027 ARR expansion.",
+    "chart_breakdown": "RSSS surged +47.44% in pre-market trade to $2.15 on 2.11M shares (5.8x 10-day relative volume), aggressively bidding up toward the $3.25 cash buyout consideration.",
+    "float_rotation_risk": "Definitive Cash Buyout Arbitrage Floor: Low pre-market float turnover (0.1x on 29.4M float). All-cash deal at $3.25 provides strong fundamental price support and arbitrage floor, drastically limiting normal micro-cap dump mechanics, though regulatory and shareholder approvals remain closing prerequisites.",
+    "support_level": "$2.05 / $1.95",
+    "resistance_level": "$2.50 / $3.25",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Hard News"
+  },
+  "DWTX": {
+    "catalyst_title": "Positive Top-Line Phase 2b Results for Halneuron® in Chemotherapy-Induced Neuropathic Pain (p=0.003)",
+    "what_happened": "Dogwood Therapeutics reported positive top-line results from its Phase 2b trial evaluating Halneuron® (subcutaneous non-opioid NaV1.7 blocker) for chemotherapy-induced neuropathic pain (CINP). The trial met its primary endpoint with 23.3% of Halneuron patients achieving >=50% pain relief at Week 4 vs 9.2% on placebo (p=0.003), alongside significant quality of life gains and identical adverse event discontinuation rates (4.2%). With zero FDA-approved drugs for CINP, Halneuron holds first-in-class potential.",
+    "chart_breakdown": "DWTX advanced +17.87% in pre-market to $1.035 on 2.27M shares (5.3x 10-day relative volume), defending the key $1.00 psychological threshold on an 9.9M share float (0.23x turnover).",
+    "float_rotation_risk": "Phase 3 Capital Runway & Offering Overhang: Float turnover is moderate at 0.23x. While Phase 2b statistical significance is a prime clinical catalyst, advancing into Phase 3 trials requires capital; following its recent $5M CK Life Sciences private placement, monitor for secondary financing or ATM utilization on liquidity surges.",
+    "support_level": "$0.98 / $0.88",
+    "resistance_level": "$1.25 / $1.50",
+    "category": "Biotech / Pharma",
+    "catalyst_tag": "Hard News"
+  },
+  "MSS": {
+    "catalyst_title": "Form 8-K Board Resignation / Nasdaq Audit Committee Notice & Micro-Float Speculative Churn",
+    "what_happened": "Maison Solutions filed Form 8-K disclosing the resignation of director and Audit Committee chair Bin Wang. The departure triggered a formal Nasdaq notice under Rule 5605(c)(2)(A) with a standard cure period extending to November 2027. Despite the absence of new operational business catalysts, micro-float dynamics (1.57M float) ignited an algorithmic and retail volume spike surpassing 1.6M pre-market shares.",
+    "chart_breakdown": "MSS jumped +12.50% in pre-market trade to $1.20 (reaching highs of $1.55) on 1.61M shares, generating a 1.0x float rotation on a 1.57M share micro-float.",
+    "float_rotation_risk": "Pure Micro-Float Churn (1.0x) & Governance Deficiency: The move lacks fundamental business expansion catalysts and is driven entirely by micro-float momentum and day-trading churn. Without hard corporate developments, opening dump risk is severe if price slips below the $1.00 psychological support.",
+    "support_level": "$1.08 / $0.98 / $0.85",
+    "resistance_level": "$1.38 / $1.55 / $1.69",
+    "category": "Compliance / Uplisting",
+    "catalyst_tag": "Technical Momentum"
+  },
+  "APUS": {
+    "catalyst_title": "MindWave $25M Insured Ecosystem Credits, Bermuda Insurance JV & Q3 Tech Infrastructure Pivot ($2.89M Rev)",
+    "what_happened": "Apimeds Pharmaceuticals US, Inc. (NYSE American: APUS) continues momentum after subsidiary MindWave Innovations announced on November 23 that it is powering $25M in insured ALCI ecosystem credits on AQUAEChain/MindChain, following a November 9 Bermuda insurance joint venture with Skalup Capital. On November 18, APUS reported its first Q3 2026 technology infrastructure revenue of $2.89M and $33.6M net income (boosted by $25.26M in unrealized digital asset gains) after divesting legacy biopharma.",
+    "chart_breakdown": "APUS gapped up +22.51% in pre-market trade from $2.31 (opening at $2.84 and hitting an intraday high of $3.43 before closing at $2.76) on 1.56M pre-market shares (17.09M total session volume), driving a 2.3x float rotation on its tiny 689.5k micro-float with 6.0x 10-day relative volume.",
+    "float_rotation_risk": "Micro-Float Churn (2.3x) & Dec 1 / Dec 8 Dilution & Going-Concern Overhang: On an ultra-thin 689.5k float ($5.10M market cap), 2.3x pre-market float rotation generates sharp whipsaw moves. Filings flag minimal unrestricted cash ($17.9k plus $8.0M restricted), 93% digital asset concentration, a $10.5M senior secured convertible note maturing Dec 8, 2026, and a requirement to issue 350,000 common shares to FreeT Inc. by Dec 1, 2026.",
+    "support_level": "$2.43 / $2.31 / $1.86",
+    "resistance_level": "$3.00 / $3.43 / $3.80",
+    "category": "AI / Tech / Hardware",
+    "catalyst_tag": "Hard News"
+  },
+  "NRSN": {
+    "catalyst_title": "NeuraLight Positive Phase 2b ALS Brain Function Biomarker Data (85% Effect Size, p=0.04) for PrimeC",
+    "what_happened": "NeuroSense Therapeutics Ltd. (NASDAQ: NRSN) surged on November 25, 2026, after NeuraLight announced positive, statistically significant results using its AI-driven eye-movement biomarker platform on data from NeuroSense's Phase 2b PARADIGM ALS clinical trial. The analysis demonstrated an 85% treatment effect size (p=0.04) with slower brain function deterioration in patients treated with PrimeC compared to placebo over a 6-month double-blind phase in a 36-patient sub-cohort. The company is also preparing for Q3 2026 earnings on December 2 and a planned March 2027 Health Canada PrimeC submission.",
+    "chart_breakdown": "NRSN gapped up +93.64% from its $1.10 prior close (opening at $2.13 and hitting a regular-session high of $2.88 after spiking to $4.63 in early pre-market before fading to close at $1.76) on 28.59M pre-market shares (82.92M total session volume), driving a massive 16.8x float rotation across its 1.70M share public float.",
+    "float_rotation_risk": "Extreme Float Rotation (16.8x), Reverse Split Proxy & Nasdaq Compliance Overhang: Turning over 16.8x its 1.70M micro-float in pre-market introduces severe halt and parabolic reversal risk (evidenced by the fade from $4.63 pre-market peak to $1.76 close). Investors must also weigh ongoing Nasdaq Hearings Panel compliance monitoring (Nov 10 appeal hearing) and a November 18 Form 6-K proxy for the Dec 29 AGM seeking shareholder authorization for a potential 1-for-2 to 1-for-20 reverse share split.",
+    "support_level": "$1.57 / $1.36 / $1.10",
+    "resistance_level": "$2.13 / $2.88 / $3.80",
+    "category": "Biotech / Pharma",
+    "catalyst_tag": "Hard News"
+  },
+  "BNAI": {
+    "catalyst_title": "Increases Stake in Accelevate Solutions to 20% (No Cash Outlay) Following +53.7% Surge & OCI MYDAS Launch",
+    "what_happened": "Brand Engagement Network Inc. (NASDAQ: BNAI) announced on December 1, 2026, that it increased its equity stake in Hightide Energy Inc. (d/b/a Accelevate Solutions) to 20% with no incremental cash consideration (recognizing ~$700k of prior consideration for ~$1.3M cumulative investment), adding an Interim Board Observer seat and deepening commercial pilots for MobilityConnect fleet intelligence in Mexico. The disclosure fueled a +53.68% regular-session rally on Dec 1 (to $16.49), extending prior momentum from its Nov 30 Oracle Cloud Marketplace (OCI) launch of MYDAS and Q3 revenue surge (+3,167% YoY to $1.96M).",
+    "chart_breakdown": "BNAI extended its multi-session breakout +11.58% in pre-market trade on Dec 2 from its $16.49 Dec 1 close (PM open $16.65, spiking to a PM high of $20.80 at 7:55 AM EST before pulling back toward $17.63 near 8:31 AM EST) on 598.8k shares (0.1x float rotation on a 5.22M float; 0.7x 10d RVOL).",
+    "float_rotation_risk": "Parabolic Multi-Day Extension, Thin Cash (~$596k) & Nasdaq Governance Notices: After rallying from ~$9.38 on Nov 27 to a $20.80 PM peak, BNAI faces profit-taking risk as it already pulled back >$3 off PM highs. Fundamental overhangs remain thin Q3 cash (~$596k), mid-November Nasdaq filing/committee non-compliance notices, and $12.00 warrant supply if $16.49 support fails.",
+    "support_level": "$17.24 / $16.49 / $15.00",
+    "resistance_level": "$19.90 / $20.80 / $22.50",
+    "category": "AI / Tech / Hardware",
+    "catalyst_tag": "Hard News"
+  },
+  "LVWR": {
+    "catalyst_title": "Post-Surge Speculative Continuation Amid NYSE Warrant Delisting & Liquidity Restructuring Overhang",
+    "what_happened": "LiveWire Group, Inc. (NYSE: LVWR) extended volatile momentum following an unexplained +90.8% spike on November 24 ($0.98 to $1.87 on 35.95M shares) without a new fundamental company press release. In mid-November, the NYSE suspended and initiated delisting of LiveWire's public warrants (LVWR WS) due to abnormally low trading prices—which LiveWire declined to appeal while confirming LVWR common stock remains unaffected—following Q3 2026 losses, withdrawn full-year operating loss guidance, going-concern warnings, and formation of a Special Restructuring Committee.",
+    "chart_breakdown": "LVWR gapped up +6.95% in pre-market trade from its $1.87 prior close (opening at $2.01 and reaching $2.32 before closing at $1.99) on 370.3k pre-market shares (5.84M total session volume) across a 10.94M public float.",
+    "float_rotation_risk": "Unbacked Momentum Spike & Going-Concern / Restructuring Risk: With minimal pre-market float rotation (0.03x) and no fresh fundamental catalyst behind the Nov 24–25 rally, LVWR carries severe fade risk given its Q3 going-concern disclosures, withdrawn guidance, and ongoing liquidity restructuring review.",
+    "support_level": "$1.87 / $1.56 / $1.15",
+    "resistance_level": "$2.09 / $2.32 / $2.50",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Technical Momentum"
+  },
+  "SEER": {
+    "catalyst_title": "$40M Modified Dutch Auction Tender Offer at $2.05-$2.35/Share (43%-64% Premium to $1.43 Close)",
+    "what_happened": "Seer, Inc. (NASDAQ: SEER) announced on November 30, 2026, the commencement of a modified Dutch auction tender offer to repurchase up to $40 million of its Class A common stock at $2.05 to $2.35 per share—a substantial premium over its $1.43 November 27 closing price. If fully subscribed, the buyback represents roughly 30.3% to 34.7% of total outstanding Class A shares and is scheduled to expire December 29, 2026. The tender offer is backed by ~$198M in cash and investments as of Q3 2026 ($4.0M Q3 revenue; $13.5M-$14.5M FY26 guidance) and follows November 5 ITC staff backing in its patent dispute against Nanomics.",
+    "chart_breakdown": "SEER gapped up +26.57% in pre-market from its $1.43 Nov 27 close (PM open $1.47, surging to a PM high of $1.89 and consolidating near $1.82 at 8:30 AM EST) on 3.98M pre-market shares (0.1x float rotation on a 37.18M public float; 0.8x 10-day relative volume).",
+    "float_rotation_risk": "Cash Tender Offer Arbitrage Floor & Larger-Float Supply: Unlike typical dilutive micro-caps, SEER's $40M tender offer at $2.05-$2.35/share and ~$198M cash balance provide a strong fundamental floor. However, the 37.18M public float limits squeeze velocity and can cap upside near the $2.05 tender floor if prorated.",
+    "support_level": "$1.70 / $1.47 / $1.43",
+    "resistance_level": "$1.89 / $2.05 / $2.35",
+    "category": "Biotech / Pharma",
+    "catalyst_tag": "Hard News"
+  },
+  "BGLC": {
+    "catalyst_title": "10-Year CogniAI Healthcare License Closing with Ruanyun (RYET), 1Lab Pilot & $2M Share Buyback Program",
+    "what_happened": "BioNexus Gene Lab Corp (NASDAQ: BGLC) announced on November 30, 2026, the closing (effective November 13) of its exclusive 10-year Malaysian healthcare license with Ruanyun Edai Technology Inc. (RYET) for the CogniAI document-intelligence platform (issuing 560,000 common shares) and launched a controlled pilot integrating CogniAI into its 1Lab laboratory workflow platform for GeneMatrix Enterprise at subsidiary MRNA Scientific. Momentum also builds on BGLC's November 25 authorization of a $2 million open-market share repurchase program through November 23, 2027 funded by unrestricted cash.",
+    "chart_breakdown": "BGLC gapped up +8.66% in pre-market from its $1.27 Nov 27 close (PM open $1.35, PM low $1.30, spiking to a PM high of $1.76 before pulling back to $1.43 at 8:30 AM EST) on 3.45M pre-market shares, achieving a massive 1.9x float rotation against its 1.85M share micro-float.",
+    "float_rotation_risk": "High Micro-Float Rotation (1.9x) & 560k License Share Issuance: Turning over nearly twice its 1.85M float pre-market exposes BGLC to sharp intraday fade risk (evidenced by the pullback from $1.76 to $1.43). While the $2M buyback authorization supports sentiment, ongoing operating net losses and the 560,000 shares issued to Ruanyun add supply overhead.",
+    "support_level": "$1.35 / $1.30 / $1.27",
+    "resistance_level": "$1.55 / $1.76 / $2.00",
+    "category": "Biotech / Pharma",
+    "catalyst_tag": "Hard News"
+  },
+  "BOLD": {
+    "catalyst_title": "$50M-$53.5M Special Pre-Closing Cash Dividend (~$2.10-$2.25/sh) & Serapha Bio Merger Timeline",
+    "what_happened": "Boundless Bio, Inc. (NASDAQ: BOLD) filed a Form 8-K (Reg FD) on Dec 1, 2026 announcing its Board declared a special pre-closing cash dividend estimated at $50.0M-$53.5M in aggregate (~$2.10-$2.25 per share across ~23.78M shares outstanding as of Nov 30) in connection with its pending merger with Serapha Bio, Inc. Key dates include a Dec 3, 2026 stockholder merger vote, Dec 14 dividend record date, Dec 17 payment date, and anticipated Dec 18 merger closing followed by a reverse stock split as the combined company advances Serapha Bio's genetic medicine pipeline (SERP-01).",
+    "chart_breakdown": "BOLD gapped up +5.20% in pre-market trade from its $2.50 prior close (PM open $2.65, PM high $2.851, PM low $2.59, trading ~$2.61-$2.63) on 306.7k pre-market shares (0.02x float rotation on an 18.17M public float; 0.6x 10d RVOL).",
+    "float_rotation_risk": "Merger-Contingent Dividend Arbitrage & Post-Distribution Repricing Risk: Because the ~$2.10-$2.25/sh cash payout represents ~80-90% of the current share price and remains contingent on Dec 3 stockholder approval and merger closing conditions, price action is governed by merger-arbitrage spreads rather than low-float squeeze dynamics. Expect sharp post-record/ex-dividend repricing and reverse-split volatility.",
+    "support_level": "$2.59 / $2.50 / $2.43",
+    "resistance_level": "$2.85 / $3.00 / $3.25",
+    "category": "Biotech / Pharma",
+    "catalyst_tag": "Hard News"
+  },
+  "BYAH": {
+    "catalyst_title": "No Fresh Corporate Catalyst — Extreme Micro-Float Momentum Squeeze (30.6x Rotation)",
+    "what_happened": "Park Ha Biological Technology Co., Ltd. (NASDAQ: BYAH) surged +64.17% in pre-market trading on December 2, 2026, without any fresh company press release or SEC filing. The China-based skincare and cosmetic products company previously executed a 1-for-8 reverse stock split in August 2026 and faced class-action lead plaintiff deadlines earlier in autumn 2026. Today's explosive move appears driven purely by micro-float algorithmic momentum and retail speculation on an ultra-thin ~466.2k share public float.",
+    "chart_breakdown": "BYAH gapped up +64.17% from its $1.20 prior close (PM open $1.75, dipping to $1.56 before spiking to a PM high of $2.55 and consolidating around $1.97-$2.01 near 8:32 AM EST) on massive volume of 14.28M shares (30.6x float rotation on a 466.2k float; 17.4x 10d RVOL).",
+    "float_rotation_risk": "Extreme Hyper-Rotation (30.6x) & No-News Reversal Risk: Turning over more than 30 times its 466.2k public float with zero fundamental catalyst creates severe rug-pull and halt-down risk. Combined with historical post-reverse-split weakness and prior class-action overhang, sharp intraday fades are common if $1.75/$1.56 support breaks.",
+    "support_level": "$1.75 / $1.56 / $1.20",
+    "resistance_level": "$2.15 / $2.55 / $3.00",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Technical Momentum"
+  },
+  "BSIN": {
+    "catalyst_title": "EPA Approves Montana's First Carbon Sequestration MRV Plan at Wolf Gas Plant (Section 45Q Eligibility)",
+    "what_happened": "Big Sky Industrial Inc. (NASDAQ: BSIN) announced on December 2, 2026, that the U.S. Environmental Protection Agency (EPA) approved its Subpart RR Monitoring, Reporting, and Verification (MRV) plan for the Wolf Gas Plant at the Big Sky Carbon Hub in Montana—the state's first approved carbon sequestration MRV plan. The approval establishes the federal regulatory framework to permanently sequester ~125,000 metric tons of CO2 annually and qualify captured carbon for Section 45Q federal tax credits, alongside an updated December investor presentation and ongoing Phase 1 construction targeting first revenue in Spring 2027 (including >14M cu ft/yr helium offtake).",
+    "chart_breakdown": "BSIN jumped +18.08% in pre-market trade from its $1.05 prior close (PM open $1.06, accelerating sharply after 8:00 AM EST to a PM high of $1.37 and holding near $1.32-$1.35 at 8:32 AM EST) on 804.4k shares (0.02x float rotation on a 36.14M share float; 1.1x 10d RVOL).",
+    "float_rotation_risk": "Higher Float (36.1M) & Early-Stage Pre-Revenue Execution: While EPA MRV approval is a landmark regulatory milestone, BSIN's 36.14M share float absorbs volume more slowly (0.02x PM rotation), and commercial operations/first revenue at the Big Sky Carbon Hub are targeted for Spring 2027 (Q3 2026 EPS -$0.07 on $1.96M revenue), leaving sensitivity to project capex and potential fade if $1.15 support gives way.",
+    "support_level": "$1.20 / $1.13 / $1.05",
+    "resistance_level": "$1.37 / $1.50 / $1.75",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Hard News"
+  },
+  "POAS": {
+    "catalyst_title": "Completion of Advanced Photonics Laboratory in Singapore for Light-Based Computing",
+    "what_happened": "Phaos Technology Holdings (NYSE American: POAS) announced on December 2, 2026, the completion of an advanced photonics laboratory at a leading Singapore research institution to advance next-generation light-based computing, including optical-fiber alignment systems and light-based transistor circuits. The news follows late-November updates exploring Southeast Asia automated car-wash EPC opportunities, a Nov 20 secondary resale registration of 406,808 Class A shares by existing holders, an October 1-for-15 reverse split, and a going-concern warning paired with an equity line of credit up to $10M.",
+    "chart_breakdown": "POAS rallied +14.23% in pre-market trade from its $2.60 prior close (PM open $2.87, dipping to $2.58 before spiking to $3.60 and consolidating near $3.06 at 8:32 AM EST) on 581.0k shares (0.8x float rotation on a 767.7k micro-float; 0.05x 10d RVOL).",
+    "float_rotation_risk": "Resale Registration, Going Concern & Equity Line Dilution Overhang: Despite the ultra-tight 767.7k share float driving sharp spikes, POAS carries heavy structural overhang from 406,808 registered resale shares (Nov 20), an up-to-$10M High West Partners equity line, and late-October going-concern disclosures. Thin liquidity can trigger rapid air-pockets below $2.80.",
+    "support_level": "$2.85 / $2.60 / $2.45",
+    "resistance_level": "$3.39 / $3.60 / $4.00",
+    "category": "AI / Tech / Hardware",
+    "catalyst_tag": "Hard News"
+  },
+  "SDOT": {
+    "catalyst_title": "Operational Update on SalesIQ, TradeIQ & TradeOS AI Commodity Trading Platform Integration",
+    "what_happened": "Sadot Group Inc. (NASDAQ: SDOT) issued an operational update on December 2, 2026, detailing progress integrating its acquired SalesIQ (AI-assisted origination), TradeIQ (predictive intelligence), and TradeOS (commodity trading system of record) technology stack. Management noted TradeOS began processing controlled live trades during Q3 2026 alongside legacy systems, though platforms remain in functional/security validation prior to unrestricted production or licensing. This builds on Q3 Form 10-Q results (Nov 18) showing shareholders' equity swung to +$14.5M (a $69.3M turnaround) and operating loss narrowed 86% YoY to $2.0M.",
+    "chart_breakdown": "SDOT gapped up +12.89% in pre-market trade from its $3.49 prior close (PM open $4.19, surging to a PM high of $6.44 before pulling back to a $3.63-$4.15 range and trading near $4.01 at 8:32 AM EST) on 5.33M shares (3.9x float rotation on a 1.38M float; 7.0x 10d RVOL).",
+    "float_rotation_risk": "Sharp Fade Off $6.44 PM High & Commercialization Caveats: After rotating 3.9x its 1.38M float and hitting $6.44, SDOT retraced nearly 38% off highs as traders digested that TradeOS/SalesIQ/TradeIQ are not yet in unrestricted production or external licensing. Single-customer commodity revenue concentration and historical equity issuance create pullback risk below $3.63.",
+    "support_level": "$3.83 / $3.63 / $3.49",
+    "resistance_level": "$4.29 / $5.00 / $6.44",
+    "category": "AI / Tech / Hardware",
+    "catalyst_tag": "Hard News"
+  },
+  "QXL": {
+    "catalyst_title": "QuantumQ 'Qatacomb' Encryption Breakthrough Validated on IBM Heron r2 & U.S. Patent Filing",
+    "what_happened": "Quantum X Labs Inc. (NASDAQ: QXL) announced on December 3, 2026, that its QuantumQ Security unit achieved a mathematical and practical breakthrough for its 'Qatacomb' quantum-native privacy technology, establishing the exact upper bound of identical phase-encoded quantum message copies encryptable under a single secret key while preserving perfect secrecy against 'Harvest Now, Decrypt Later' (HNDL) attacks. The findings were validated on an IBM Heron r2 quantum processor and simulated under IonQ Aria-2 noise models, accompanied by a new U.S. patent application. Momentum builds on QXL's recent neutral-atom hardware agreement with Odem Scientific Applications and R&D defense collaboration with Elbit Systems ahead of its Dec 30 AGM.",
+    "chart_breakdown": "QXL surged +129.50% in pre-market trading from its $2.00 prior close (PM open $2.12, PM low $2.00, spiking to a PM high of $6.11 and holding ~$5.33) on massive volume of 15.04M shares (1.0x float rotation on a 14.41M share float; 1.1x 10d RVOL).",
+    "float_rotation_risk": "Parabolic Pre-Market Extension (+129.5%) & 1.0x Float Rotation: Turning over 104% of its 14.41M public float before the opening bell puts QXL in high-velocity price discovery above $5.00. While hard quantum-hardware validation and patent news drive strong interest, early-stage quantum R&D names carry sharp opening profit-taking risk if $4.80-$5.00 fails to hold.",
+    "support_level": "$4.80 / $3.50 / $2.00",
+    "resistance_level": "$6.11 / $7.00 / $8.50",
+    "category": "AI / Tech / Hardware",
+    "catalyst_tag": "Hard News"
+  },
+  "CCTG": {
+    "catalyst_title": "No Fresh News — Extreme Micro-Float Squeeze Following 20-for-1 Reverse Split (Nov 24)",
+    "what_happened": "CCSC Technology International Holdings Limited (NASDAQ: CCTG) is experiencing a violent micro-float momentum squeeze on December 3, 2026, without a fresh fundamental press release or SEC filing today. The interconnect and cable manufacturer enacted a 20-for-1 share consolidation (reverse stock split) effective November 24, 2026 to satisfy Nasdaq minimum-bid compliance, shrinking its public float to ~654k shares. Following post-split selling pressure and a Nov 27 volatility halt, thin float mechanics triggered rapid speculative buying.",
+    "chart_breakdown": "CCTG gapped up +59.64% in the screener snapshot (off $5.005 prior close; PM open $5.65, erupting to a PM high of $14.48 before pulling back sharply to ~$7.83) on 2.50M pre-market shares (3.8x float rotation on a 654k micro-float; 11.9x 10d RVOL).",
+    "float_rotation_risk": "Severe Post-Reverse-Split Squeeze & Fade Risk (3.8x Rotation, No News): Having already retraced from a $14.48 pre-market peak back toward $7.83, CCTG exhibits extreme micro-float volatility and halt risk. Fundamental context shows FY net losses (~$4.8M on ~$17.3M revenue) and ongoing cash burn, creating steep rug-pull risk if $6.20/$5.65 support gives way.",
+    "support_level": "$6.20 / $5.65 / $5.00",
+    "resistance_level": "$10.00 / $12.50 / $14.48",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Technical Momentum"
+  },
+  "ARQQ": {
+    "catalyst_title": "PQC Readiness Partner Programme Launch (Dec 1), SEC Probe Closed & Quantum Security Sector Rally",
+    "what_happened": "Arqit Quantum Inc. (NASDAQ: ARQQ) is surging on December 3, 2026, riding a sector-wide post-quantum cryptography (PQC) rally after urgent calls from the U.S. NSA and major cloud providers to accelerate quantum-safe encryption migration. The move builds on Arqit's December 1 launch of its PQC Readiness Partner Programme with cybersecurity consultancies Avella, Bridewell, and Sapphire (leveraging its UK NCSC-accredited platform ahead of 2028/2030 compliance deadlines) and the November 24 announcement that the SEC closed its investigation without enforcement action. Full FY26 results are expected mid-December (preliminary FY26 revenue ~$975k-$1M, ~$51M cash).",
+    "chart_breakdown": "ARQQ gapped up +41.27% in pre-market trade from its $18.725 prior close (PM open $21.30, PM low $20.40, rallying to a PM high of $28.38 and holding ~$26.50) on 634.0k pre-market shares (0.1x float rotation on a 6.21M float; 2.7x 10d RVOL).",
+    "float_rotation_risk": "Multi-Day Parabolic Extension (~100% 5-Day Run) & Valuation Sensitivity: While ~$51M in cash and the closed SEC probe reduce structural overhangs, ARQQ's modest preliminary FY26 revenue (~$1M) relative to its ~$326M+ market cap and rapid multi-session run create sharp pullback risk near $28-$30 resistance if sector momentum cools.",
+    "support_level": "$23.50 / $21.30 / $18.73",
+    "resistance_level": "$28.38 / $30.00 / $32.50",
+    "category": "AI / Tech / Hardware",
+    "catalyst_tag": "Hard News"
+  },
+  "BIAF": {
+    "catalyst_title": "Canadian Patent Allowance for siRNA Cancer Therapeutics (Dec 1) & Record CyPath Lung Volume",
+    "what_happened": "bioAffinity Technologies, Inc. (NASDAQ: BIAF) announced on December 1, 2026, a Notice of Allowance from the Canadian Intellectual Property Office for patent application No. 3,163,139 ('Compositions and Methods for Treating Cancer'), expanding global IP protection for its targeted siRNA therapeutic platform targeting CD320 and LRP2 receptors. The milestone follows Q3 2026 results ($1.07M revenue, >100% 9M unit sales growth, and record October 2026 testing volume for CyPath Lung) and November 20 stockholder approval reducing authorized common shares from 350M to 200M while approving recent placement warrants.",
+    "chart_breakdown": "BIAF rebounded +21.76% in pre-market trade off its $2.16 prior close (following an -18.49% regular-session drop; PM open $2.21, PM low $2.15, reaching a PM high of $2.79 and trading near $2.45) on 1.34M pre-market shares (0.7x float rotation on a 1.81M float; 0.4x 10d RVOL).",
+    "float_rotation_risk": "Post-Selloff Bounce & Placement Warrant Overhang: Despite a tight 1.81M float and Canadian siRNA patent allowance, BIAF carries micro-cap financing sensitivity following August/October private placements (warrant exercises approved Nov 20) and ongoing commercialization cash burn; watch $2.15 support.",
+    "support_level": "$2.21 / $2.15 / $1.95",
+    "resistance_level": "$2.79 / $3.00 / $3.40",
+    "category": "Biotech / Pharma",
+    "catalyst_tag": "Hard News"
+  },
+  "LBGJ": {
+    "catalyst_title": "Form 6-K Confirms Closing of $3.6M Reg S Private Placement at $0.40/Unit (9M Shares + Warrants)",
+    "what_happened": "Li Bang International Corporation Inc. (NASDAQ: LBGJ) filed a Form 6-K on December 2, 2026, confirming the closing (effective November 25) of a $3.6 million Regulation S private placement with ten non-U.S. investors. The offering issued 9,000,000 units at $0.40 per unit—each comprising one Class A ordinary share and one 5-year warrant—following a 1-for-200 reverse share split executed in August 2026 for Nasdaq compliance.",
+    "chart_breakdown": "LBGJ popped +7.22% in the screener snapshot (prior regular close $1.80; PM open $2.49, PM high $2.63, before fading sharply back to $1.81) on 1.16M pre-market shares (1.9x float rotation on a tiny 620.5k float; extreme 144.2x 10d RVOL).",
+    "float_rotation_risk": "Severe $0.40/Unit Dilution Overhang & Pre-Market Fade (1.9x Rotation): Issuing 9.0M shares + 9.0M warrants at $0.40/unit—a steep ~78% discount to the $1.80-$2.50 trading band—creates massive structural dilution against a 620.5k pre-offering float. Price has already faded from $2.63 back to $1.81.",
+    "support_level": "$1.80 / $1.60 / $1.40",
+    "resistance_level": "$2.20 / $2.49 / $2.63",
+    "category": "Compliance / Uplisting",
+    "catalyst_tag": "Hard News"
+  },
+  "RACC": {
+    "catalyst_title": "De-SPAC Redemption Squeeze Ahead of Oak Hill Bio ('OAKH') Merger Closing",
+    "what_happened": "Research Alliance Corporation III (NASDAQ: RACC), an RA Capital-sponsored SPAC, is surging in pre-market trading on low-float de-SPAC volatility following its November 24, 2026 extraordinary general meeting (Form 8-K). Shareholders approved the business combination with Oak Hill Bio (OHB Pediatrics Ltd.), which is advancing Phase 3 Angelman syndrome therapy rugonersen with ~$175M in gross proceeds and is targeted to close by year-end 2026 under ticker 'OAKH'. Crucially, 3,211,659 Class A shares were presented for redemption at the meeting, sharply tightening effective public float ahead of deal closing.",
+    "chart_breakdown": "RACC gapped up +22.44% in the pre-market screener snapshot off its $16.00 prior regular close (PM open $26.70, thin-book spike to a $64.22 PM high, pulling back to $17.04 PM low and trading ~$18.14-$19.59) on 375.6k pre-market shares (0.1x rotation on 6.40M headline float; 0.2x 10d RVOL).",
+    "float_rotation_risk": "Post-Redemption Thin-Book Volatility & De-SPAC Fade Risk: With 3.21M shares redeemed on Nov 24 and only 18.1k shares traded in the Dec 3 regular session, thin order books caused a violent early spike to $64.22 followed by a sharp fade back below $20. Expect wide spreads and high reversal risk around $17.04/$16.00 support.",
+    "support_level": "$17.04 / $16.00 / $14.50",
+    "resistance_level": "$21.20 / $26.70 / $64.22",
+    "category": "Compliance / Uplisting",
+    "catalyst_tag": "Technical Momentum"
+  },
+  "DFNS": {
+    "catalyst_title": "Strategic Defense MOU with Polar Power (POLA) & Elbit 'Iron Hawk' C-UAV Integration",
+    "what_happened": "T3 Defense Inc. (NASDAQ: DFNS) announced on December 3-4, 2026 a strategic Memorandum of Understanding (MOU) with Polar Power, Inc. (NASDAQ: POLA) to jointly pursue U.S., Israel, and allied defense procurement tenders by integrating Polar Power's DC power/cooling systems with DFNS's counter-UAV (C-UAV) platforms and subsidiary Rimon Agencies Ltd. This follows a Dec 2 highlight that DFNS's C-UAV launch platform was featured in Elbit Systems' Iron Hawk autonomous interceptor framework, as well as Nov 30 Special Meeting Form 8-K approvals.",
+    "chart_breakdown": "DFNS gapped up +10.35% in pre-market trade from its $1.24 prior regular close (PM open $1.44, PM high $1.60, PM low $1.31, consolidating ~$1.33-$1.37) on heavy volume of 7.95M pre-market shares (1.5x float rotation on a 5.20M float; 8.7x 10d RVOL).",
+    "float_rotation_risk": "Full Float Rotation (1.5x) & Reverse-Split/Dilution Overhang: Turning over 153% of its 5.20M float in pre-market creates strong liquidity, but shareholders on Nov 30 approved a 24-month 1-for-2 to 1-for-250 reverse-split authorization, the Second 2026 Evergreen Equity Incentive Plan, and CEO stock awards—posing ongoing dilution and fade risk if $1.31/$1.24 fails.",
+    "support_level": "$1.31 / $1.24 / $1.19",
+    "resistance_level": "$1.44 / $1.60 / $1.88",
+    "category": "Contract / Momentum",
+    "catalyst_tag": "Hard News"
   }
 }
