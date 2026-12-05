@@ -16,6 +16,10 @@ from pathlib import Path
 import pandas as pd
 import yfinance as yf
 
+# Local engine imports
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from small_cap_gappers import generate_discord_edge_table_embed, post_discord_webhook_chunked
+
 def track_follow_through():
     script_dir = Path(__file__).resolve().parent
     project_root = script_dir.parent
@@ -40,6 +44,15 @@ def track_follow_through():
     if not gappers:
         print("[*] No gappers found in gappers.json. Nothing to track.")
         return
+
+    catalysts_file = reports_dir / "catalysts.json"
+    known_catalysts = {}
+    if catalysts_file.exists():
+        try:
+            with open(catalysts_file, "r", encoding="utf-8") as f:
+                known_catalysts = json.load(f)
+        except Exception:
+            known_catalysts = {}
 
     print(f"[*] Analyzing follow-through for {len(gappers)} stock(s)...")
 
@@ -122,23 +135,27 @@ def track_follow_through():
         day_volume = int(day_df["Volume"].sum()) if "Volume" in day_df else 0
         float_turnover_x = round(day_volume / float(float_shares), 1) if (float_shares and float(float_shares) > 0 and day_volume > 0) else None
 
-        # Catalyst categorization
-        cat_lower = (company or "").lower()
+        # Catalyst categorization (prefer verified reports/catalysts.json, fallback to heuristic)
         t_upper = ticker.upper()
-        if any(w in cat_lower for w in ["therapeutics", "pharma", "bio", "health", "medical", "clinical"]) or t_upper in ["TCRT", "SPRC", "PFAI", "LUNG", "LPCN", "MEDS", "NXL"]:
-            catalyst_category = "Biotech / Pharma"
-        elif any(w in cat_lower for w in ["tech", "ai", "labs", "software", "computing", "cloud", "semiconductor"]) or t_upper in ["XLAB", "MNDR", "GIXI", "POET", "VEEA", "SMX"]:
-            catalyst_category = "AI / Tech / Hardware"
-        elif any(w in cat_lower for w in ["crypto", "bitcoin", "blockchain"]) or t_upper in ["AEHL", "AMOD"]:
-            catalyst_category = "Crypto / Treasury"
-        elif any(w in cat_lower for w in ["capital", "acquisition", "holding", "merger", "nasdaq", "compliance"]) or t_upper in ["NCPL", "CYCU", "BMMX"]:
-            catalyst_category = "Compliance / Uplisting"
+        intel = known_catalysts.get(t_upper, {}) if known_catalysts else {}
+        if intel.get("category"):
+            catalyst_category = intel["category"]
         else:
-            catalyst_category = "Contract / Momentum"
+            cat_lower = (company or "").lower()
+            if any(w in cat_lower for w in ["therapeutics", "pharma", "bio", "health", "medical", "clinical"]) or t_upper in ["TCRT", "SPRC", "PFAI", "LUNG", "LPCN", "MEDS", "NXL"]:
+                catalyst_category = "Biotech / Pharma"
+            elif any(w in cat_lower for w in ["tech", "ai", "labs", "software", "computing", "cloud", "semiconductor"]) or t_upper in ["XLAB", "MNDR", "GIXI", "POET", "VEEA", "SMX"]:
+                catalyst_category = "AI / Tech / Hardware"
+            elif any(w in cat_lower for w in ["crypto", "bitcoin", "blockchain"]) or t_upper in ["AEHL", "AMOD"]:
+                catalyst_category = "Crypto / Treasury"
+            elif any(w in cat_lower for w in ["capital", "acquisition", "holding", "merger", "nasdaq", "compliance"]) or t_upper in ["NCPL", "CYCU", "BMMX"]:
+                catalyst_category = "Compliance / Uplisting"
+            else:
+                catalyst_category = "Contract / Momentum"
 
         pm_float_turnover_pct = round((pm_vol / float(float_shares)) * 100, 1) if (float_shares and float(float_shares) > 0 and pm_vol) else 0.0
         session_phase = "ORB (9:30-10:00 AM)" if (minutes_to_day_high is not None and minutes_to_day_high <= 30) else ("Midday Consolidation" if (minutes_to_day_high is not None and minutes_to_day_high <= 150) else "Afternoon Continuation")
-        catalyst_tag = "Hard News" if catalyst_category in ["Biotech / Pharma", "AI / Tech / Hardware", "Compliance / Uplisting"] else "Technical Momentum"
+        catalyst_tag = intel.get("catalyst_tag") or ("Hard News" if catalyst_category in ["Biotech / Pharma", "AI / Tech / Hardware", "Compliance / Uplisting"] else "Technical Momentum")
         short_interest_pct = round(float(item.get("short_interest_pct", 15.0)), 1)
         rs_spy_pct = round(day_return_pct, 1)
 
@@ -225,10 +242,9 @@ def track_follow_through():
                     k, v = line.split("=", 1)
                     os.environ.setdefault(k.strip(), v.strip().strip("\"'"))
 
-    webhook_url = os.environ.get("DISCORD_WEBHOOK_URL", "")
+    webhook_url = os.environ.get("DISCORD_TRACKER_WEBHOOK_URL") or os.environ.get("DISCORD_WEBHOOK_URL", "")
     if webhook_url:
         try:
-            import requests
             win_count = (new_df["hit_plus_2pct"] == "Yes").sum()
             dump_count = (new_df["dump_warning"] == "CRITICAL DUMP").sum()
             fields = []
@@ -246,22 +262,39 @@ def track_follow_through():
                         "inline": False,
                     }
                 )
-            discord_payload = {
-                "content": "🔔 **Market-Close Momentum Follow-Through Scorecard**",
-                "embeds": [
+            embeds_list = []
+            # Split fields into batches of at most 10 so no single embed exceeds Discord's 25-field / 6000-char caps
+            for f_start in range(0, len(fields), 10):
+                chunk_fields = fields[f_start:f_start + 10]
+                is_first = f_start == 0
+                embeds_list.append(
                     {
-                        "title": f"📊 Session Results ({most_recent_date.strftime('%Y-%m-%d')})",
-                        "description": f"**Win Rate (+2% Breakout):** {win_count}/{len(new_df)} ({win_count/len(new_df)*100:.0f}%)\n**Critical Dumps:** {dump_count}/{len(new_df)}",
+                        "title": f"📊 Session Results ({most_recent_date.strftime('%Y-%m-%d')})" if is_first else f"📊 Session Results ({most_recent_date.strftime('%Y-%m-%d')}) — Cont.",
+                        "description": f"**Win Rate (+2% Breakout):** {win_count}/{len(new_df)} ({win_count/len(new_df)*100:.0f}%)\n**Critical Dumps:** {dump_count}/{len(new_df)}" if is_first else "",
                         "color": 1096065 if dump_count == 0 else 16717380,
-                        "fields": fields,
+                        "fields": chunk_fields,
                         "footer": {"text": "Antigravity End-of-Day Follow-Through Engine"},
                     }
-                ],
-            }
-            requests.post(webhook_url, json=discord_payload, timeout=10)
-            print("[+] Dispatched follow-through scorecard to Discord webhook.")
+                )
+            try:
+                table_embed = generate_discord_edge_table_embed(gappers, known_catalysts=known_catalysts)
+                if table_embed:
+                    embeds_list.append(table_embed)
+            except Exception as e:
+                print(f"[!] Warning: Failed to generate edge table for follow-through: {e}")
+
+            ok = post_discord_webhook_chunked(
+                webhook_url=webhook_url,
+                content="🔔 **Market-Close Momentum Follow-Through Scorecard**\n🌐 **Interactive Web Dashboard:** https://crazynutp.github.io/Trial1/",
+                embeds=embeds_list,
+                timeout=15,
+            )
+            if ok:
+                print("[+] Dispatched follow-through scorecard to Discord webhook.")
+            else:
+                print("[!] Discord scorecard delivery failed. See error above.", file=sys.stderr)
         except Exception as e:
-            print(f"[!] Warning: Failed to send Discord scorecard: {e}")
+            print(f"[!] Warning: Failed to send Discord scorecard: {e}", file=sys.stderr)
 
     return combined_df
 

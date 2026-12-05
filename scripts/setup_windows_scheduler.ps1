@@ -1,31 +1,40 @@
-# PowerShell Script to register or unregister Windows Scheduled Task for Pre-Market Momentum Scanner
+# PowerShell Script to register or unregister Windows Scheduled Tasks for Pre-Market Momentum Scanner & Follow-Through Tracker
 param (
     [switch]$Uninstall,
-    [string]$Time = "14:30" # 14:30 local time corresponds to 08:30 AM EST (US Pre-Market)
+    [string]$Time = "14:30",        # 14:30 CET/CEST corresponds to 08:30 AM EST/EDT (US Pre-Market)
+    [string]$TrackerTime = "22:10"  # 22:10 CET/CEST corresponds to 04:10 PM EST/EDT (US Market Close)
 )
 
-$TaskName = "Antigravity_Premarket_Gappers_Scanner"
+$ScannerTaskName = "Antigravity_Premarket_Gappers_Scanner"
+$TrackerTaskName = "Antigravity_Follow_Through_Tracker"
 $ProjectRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
-$BatchFile = Join-Path $ProjectRoot "scripts\run_scanner.bat"
+$ScannerBatchFile = Join-Path $ProjectRoot "scripts\run_scanner.bat"
+$TrackerBatchFile = Join-Path $ProjectRoot "scripts\run_tracker.bat"
 
 if ($Uninstall) {
-    Write-Host "Unregistering scheduled task '$TaskName'..." -ForegroundColor Yellow
-    Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false -ErrorAction SilentlyContinue
-    Write-Host "Task '$TaskName' removed successfully." -ForegroundColor Green
+    foreach ($t in @($ScannerTaskName, $TrackerTaskName)) {
+        Write-Host "Unregistering scheduled task '$t'..." -ForegroundColor Yellow
+        Unregister-ScheduledTask -TaskName $t -Confirm:$false -ErrorAction SilentlyContinue
+        Write-Host "Task '$t' removed." -ForegroundColor Green
+    }
     exit 0
 }
 
-Write-Host "Configuring Windows Scheduled Task: '$TaskName'" -ForegroundColor Cyan
-Write-Host "Project Root: $ProjectRoot"
-Write-Host "Target Script: $BatchFile"
-Write-Host "Trigger Time: $Time (Monday - Friday)"
-
-$Action = New-ScheduledTaskAction -Execute $BatchFile -WorkingDirectory $ProjectRoot
-$Trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday, Tuesday, Wednesday, Thursday, Friday -At $Time
 $Settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 30)
 
-Register-ScheduledTask -TaskName $TaskName -Action $Action -Trigger $Trigger -Settings $Settings -Description "Automated 8:30 AM EST Pre-Market Small-Cap Momentum Gappers Scanner" -Force | Out-Null
+Write-Host "Configuring Windows Scheduled Tasks..." -ForegroundColor Cyan
+Write-Host "Project Root: $ProjectRoot"
 
-Write-Host "`n[+] Scheduled task '$TaskName' successfully registered!" -ForegroundColor Green
-Write-Host "To verify: Get-ScheduledTask -TaskName '$TaskName'"
-Write-Host "To test run immediately: Start-ScheduledTask -TaskName '$TaskName'"
+# 1. Morning Pre-Market Scanner (08:30 AM EST)
+$ScannerAction = New-ScheduledTaskAction -Execute $ScannerBatchFile -WorkingDirectory $ProjectRoot
+$ScannerTrigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday, Tuesday, Wednesday, Thursday, Friday -At $Time
+Register-ScheduledTask -TaskName $ScannerTaskName -Action $ScannerAction -Trigger $ScannerTrigger -Settings $Settings -Description "Automated 8:30 AM EST Pre-Market Small-Cap Momentum Gappers Scanner" -Force | Out-Null
+Write-Host "[+] Registered '$ScannerTaskName' -> $Time (Mon-Fri)" -ForegroundColor Green
+
+# 2. End-of-Day Follow-Through Tracker (04:10 PM EST)
+$TrackerAction = New-ScheduledTaskAction -Execute $TrackerBatchFile -WorkingDirectory $ProjectRoot
+$TrackerTrigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday, Tuesday, Wednesday, Thursday, Friday -At $TrackerTime
+Register-ScheduledTask -TaskName $TrackerTaskName -Action $TrackerAction -Trigger $TrackerTrigger -Settings $Settings -Description "Automated 4:10 PM EST Market-Close Small-Cap Follow-Through Tracker" -Force | Out-Null
+Write-Host "[+] Registered '$TrackerTaskName' -> $TrackerTime (Mon-Fri)" -ForegroundColor Green
+
+Write-Host "`nTo verify: Get-ScheduledTask -TaskName 'Antigravity_*'"

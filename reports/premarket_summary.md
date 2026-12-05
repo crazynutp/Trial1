@@ -1,6 +1,6 @@
 # Pre-Market Small-Cap Momentum Gappers Briefing
 
-**Generated:** 2026-10-30 (Pre-Market Scanner)  
+**Generated:** 2026-12-05 (Pre-Market Scanner)  
 **Universe Criteria:** Small-Cap Momentum ($1.00–$20.00 | Market Cap ≤ $500M | Float ≤ 40M | PM Vol > 250k | PM Gap > 4%)
 
 ---
@@ -9,36 +9,32 @@
 
 | Ticker | Company | Catalyst Category | Gap % | Price | Float (Shares) | Pre-Market Volume | Relative Volume (10d) | Float Rotation |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| [**TNMG**](https://www.tradingview.com/symbols/TNMG/) | TNL Mediagene | `Contract / Momentum` | **+36.39%** | $3.74 | 677,887 | 17,737,736 | 223.0x | **26.2x** |
-| [**NCPL**](https://www.tradingview.com/symbols/NCPL/) | Netcapital Inc. | `Compliance / Uplisting` | **+18.54%** | $1.85 | 2,089,080 | 2,212,157 | 1.2x | **1.1x** |
-| [**WKHS**](https://www.tradingview.com/symbols/WKHS/) | Workhorse Group, Inc. | `Contract / Momentum` | **+15.29%** | $2.88 | 2,603,378 | 1,328,954 | 8.1x | **0.5x** |
-| [**WFF**](https://www.tradingview.com/symbols/WFF/) | WF Holding Limited | `Compliance / Uplisting` | **+11.37%** | $1.34 | 38,479,271 | 3,426,922 | 1.7x | **0.1x** |
-| [**NRXP**](https://www.tradingview.com/symbols/NRXP/) | NRX Pharmaceuticals, Inc. | `Biotech / Pharma` | **+6.39%** | $2.27 | 38,263,659 | 5,333,499 | 13.8x | **0.1x** |
+| [**ELPW**](https://www.tradingview.com/symbols/ELPW/) | Elong Power Holding Limited | `Contract / Momentum` | **+36.42%** | $1.06 | 854,287 | 13,037,881 | 23.4x | **15.3x** |
+| [**CHPT**](https://www.tradingview.com/symbols/CHPT/) | ChargePoint Holdings, Inc. | `Contract / Momentum` | **+29.15%** | $9.40 | 23,721,569 | 391,464 | 11.8x | **0.0x** |
+| [**DPU**](https://www.tradingview.com/symbols/DPU/) | Nexpu Ltd. | `Contract / Momentum` | **+23.47%** | $1.22 | 2,673,268 | 19,231,203 | 587.3x | **7.2x** |
+| [**DFNS**](https://www.tradingview.com/symbols/DFNS/) | T3 Defense Inc. | `Contract / Momentum` | **+4.04%** | $1.17 | 5,197,146 | 9,009,523 | 5.8x | **1.7x** |
 
 ---
 
 ## 2. Catalyst Deep Dive
 
-### 1. **TNMG (TNL Mediagene)**
+### 1. **ELPW (Elong Power Holding Limited)**
+* **Catalyst:** US$300M (RMB 2 Billion) 3-Year Grid-Side Energy Storage Agreement & Phenomenal 25.7x Float Turnover
+* **Deal/News Summary:** Elong Power Holding Limited (NASDAQ: ELPW) announced on November 5, 2026, that its subsidiary, Elong Power (Beijing) Co., Ltd., entered into a massive three-year cooperation framework agreement valued at a minimum of RMB 2 billion (~US$300 million) with a domestic grid-side independent energy storage developer. The partner will prioritize purchasing energy storage equipment from Elong Beijing, with the first definitive purchase contract (at least RMB 300 million / ~US$45 million) scheduled for execution in January 2027. This follows Elong's October $25.5M omnichannel distribution deal and strategic transition to an asset-light energy storage provider.
+* **Chart & Technical Context:** ELPW surged +63.22% in pre-market to $2.51 on an astounding 21.97M shares. Against an ultra-tight micro-float of 854,287 shares, pre-market volume represents an incredible 25.7x float turnover (2,572%), establishing ELPW as the premier volume runner of the day.
+
+### 2. **CHPT (ChargePoint Holdings, Inc.)**
 * **Catalyst:** Pre-Market Momentum & Volume Surge
 * **Deal/News Summary:** High relative volume and pre-market gap detected.
 
-### 2. **NCPL (Netcapital Inc.)**
-* **Catalyst:** Regained Nasdaq Minimum Bid Compliance & Appointed New Independent Auditor Adeptus Partners
-* **Deal/News Summary:** Netcapital announced that Nasdaq confirmed the company officially regained compliance with the $1.00 minimum bid price requirement (Rule 5550(a)(2)) following 10 consecutive trading days above $1.00. Concurrently, Netcapital engaged Adeptus Partners, LLC as its new independent auditor to audit fiscal years 2022-2026 and complete delinquent Form 10-K and 10-Q filings ahead of the October 23 Nasdaq deadline.
-* **Chart & Technical Context:** NCPL gapped up +29.8% to $1.98 on 1.75M pre-market shares, continuing upward follow-through after climbing +24.5% in yesterday's session on 46.9M shares.
-
-### 3. **WKHS (Workhorse Group, Inc.)**
+### 3. **DPU (Nexpu Ltd.)**
 * **Catalyst:** Pre-Market Momentum & Volume Surge
 * **Deal/News Summary:** High relative volume and pre-market gap detected.
 
-### 4. **WFF (WF Holding Limited)**
-* **Catalyst:** Pre-Market Momentum & Volume Surge
-* **Deal/News Summary:** High relative volume and pre-market gap detected.
-
-### 5. **NRXP (NRX Pharmaceuticals, Inc.)**
-* **Catalyst:** Pre-Market Momentum & Volume Surge
-* **Deal/News Summary:** High relative volume and pre-market gap detected.
+### 4. **DFNS (T3 Defense Inc.)**
+* **Catalyst:** Strategic Defense MOU with Polar Power (POLA) & Elbit 'Iron Hawk' C-UAV Integration
+* **Deal/News Summary:** T3 Defense Inc. (NASDAQ: DFNS) announced on December 3-4, 2026 a strategic Memorandum of Understanding (MOU) with Polar Power, Inc. (NASDAQ: POLA) to jointly pursue U.S., Israel, and allied defense procurement tenders by integrating Polar Power's DC power/cooling systems with DFNS's counter-UAV (C-UAV) platforms and subsidiary Rimon Agencies Ltd. This follows a Dec 2 highlight that DFNS's C-UAV launch platform was featured in Elbit Systems' Iron Hawk autonomous interceptor framework, as well as Nov 30 Special Meeting Form 8-K approvals.
+* **Chart & Technical Context:** DFNS gapped up +10.35% in pre-market trade from its $1.24 prior regular close (PM open $1.44, PM high $1.60, PM low $1.31, consolidating ~$1.33-$1.37) on heavy volume of 7.95M pre-market shares (1.5x float rotation on a 5.20M float; 8.7x 10d RVOL).
 
 ---
 
@@ -46,11 +42,10 @@
 
 | Ticker | Micro-Cap Dilution Risk | Float Rotation Ratio | Structural Overhead / Compliance |
 | :--- | :--- | :---: | :--- |
-| **TNMG** | Elevated volatility on low-float runner. | **26.2x** | Support: N/A / Resistance: N/A |
-| **NCPL** | High Float Turnover (~84%): Trading 1.75M shares against a 2.09M float represents ~0.8x pre-market float turnover (and 46.9M shares regular volume yesterday). Structural risks remain: ongoing SEC litigation, investor securities class actions (Dec 7 lead plaintiff deadline), and the impending October 23 Nasdaq deadline to file delinquent 10-K/10-Q reports. | **1.1x** | Support: $1.40 / $1.25 / Resistance: $1.85 / $2.10 |
-| **WKHS** | Elevated volatility on low-float runner. | **0.5x** | Support: N/A / Resistance: N/A |
-| **WFF** | Elevated volatility on low-float runner. | **0.1x** | Support: N/A / Resistance: N/A |
-| **NRXP** | Elevated volatility on low-float runner. | **0.1x** | Support: N/A / Resistance: N/A |
+| **ELPW** | Extreme Float Turnover (25.7x) & Morning Profit-Taking Whipsaw: Trading the entire float nearly 26 times before 09:30 AM indicates extreme algorithmic and day-trader churning. While the $300M grid deal provides fundamental catalyst validation, hyper-churn creates severe risk of an opening session flush if support at $2.20 fails. | **15.3x** | Support: $2.20 / $1.85 / $1.50 / Resistance: $2.90 / $3.50 / $4.20 |
+| **CHPT** | Elevated volatility on low-float runner. | **0.0x** | Support: N/A / Resistance: N/A |
+| **DPU** | Elevated volatility on low-float runner. | **7.2x** | Support: N/A / Resistance: N/A |
+| **DFNS** | Full Float Rotation (1.5x) & Reverse-Split/Dilution Overhang: Turning over 153% of its 5.20M float in pre-market creates strong liquidity, but shareholders on Nov 30 approved a 24-month 1-for-2 to 1-for-250 reverse-split authorization, the Second 2026 Evergreen Equity Incentive Plan, and CEO stock awards—posing ongoing dilution and fade risk if $1.31/$1.24 fails. | **1.7x** | Support: $1.31 / $1.24 / $1.19 / Resistance: $1.44 / $1.60 / $1.88 |
 
 ---
 
@@ -61,11 +56,10 @@
 
 | Ticker | Company | Catalyst Category | Structural Volatility & Follow-Through Profile |
 | :--- | :--- | :---: | :--- |
-| **TNMG** | TNL Mediagene | `Contract / Momentum` | High morning turnover; requires tight risk management against opening session dump risk. |
-| **NCPL** | Netcapital Inc. | `Compliance / Uplisting` | Strong support on exchange compliance confirmation, but structural overhead from past filings/delays. |
-| **WKHS** | Workhorse Group, Inc. | `Contract / Momentum` | High morning turnover; requires tight risk management against opening session dump risk. |
-| **WFF** | WF Holding Limited | `Contract / Momentum` | High morning turnover; requires tight risk management against opening session dump risk. |
-| **NRXP** | NRX Pharmaceuticals, Inc. | `Biotech / Pharma` | High resilience & explosive max-run upside; sustained institutional & retail speculative flow. |
+| **ELPW** | Elong Power Holding Limited | `Contract / Momentum` | High morning turnover; requires tight risk management against opening session dump risk. |
+| **CHPT** | ChargePoint Holdings, Inc. | `Contract / Momentum` | High morning turnover; requires tight risk management against opening session dump risk. |
+| **DPU** | Nexpu Ltd. | `Contract / Momentum` | High morning turnover; requires tight risk management against opening session dump risk. |
+| **DFNS** | T3 Defense Inc. | `Contract / Momentum` | High morning turnover; requires tight risk management against opening session dump risk. |
 
 ---
 
