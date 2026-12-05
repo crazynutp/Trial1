@@ -18,7 +18,7 @@ import yfinance as yf
 
 # Local engine imports
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from small_cap_gappers import generate_discord_edge_table_embed, post_discord_webhook_chunked
+from small_cap_gappers import enrich_history_with_11d_scores, generate_discord_edge_table_embed, post_discord_webhook_chunked
 
 def track_follow_through():
     script_dir = Path(__file__).resolve().parent
@@ -217,6 +217,7 @@ def track_follow_through():
     try:
         import re
         history_records = combined_df.where(pd.notnull(combined_df), None).to_dict(orient="records")
+        enrich_history_with_11d_scores(history_records)
         history_json_str = json.dumps(history_records)
         for target_html in [project_root / "index.html", reports_dir / "dashboard.html"]:
             if target_html.exists():
