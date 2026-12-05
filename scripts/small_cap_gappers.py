@@ -730,18 +730,7 @@ def generate_discord_edge_table_embed(records, known_catalysts=None, history_rec
                 cat_category = "Contract / Momentum"
 
         assigned = get_stock_assigned_cohorts(item, cat_category, history_lookup)
-        dims_for_score = ["price", "gap", "turn", "vol", "rvol", "cat", "si", "pmturn", "rs", "phase", "cattag"]
-        valid_wins = [cohort_stats.get((d, assigned[d][0]), {}).get("win_rate", 0) for d in dims_for_score if (d, assigned[d][0]) in cohort_stats]
-        avg_win = sum(valid_wins) / len(valid_wins) if valid_wins else 0.0
-        valid_runs = [cohort_stats.get((d, assigned[d][0]), {}).get("avg_run", 0) for d in dims_for_score if (d, assigned[d][0]) in cohort_stats]
-        avg_run = sum(valid_runs) / len(valid_runs) if valid_runs else 0.0
-        valid_dumps = [cohort_stats.get((d, assigned[d][0]), {}).get("dump_rate", 0) for d in dims_for_score if (d, assigned[d][0]) in cohort_stats]
-        avg_dump = sum(valid_dumps) / len(valid_dumps) if valid_dumps else 0.0
-
-        raw_score = (avg_win * 0.45) + min(35.0, (avg_run / 60.0) * 35.0) + max(0.0, (20.0 - avg_dump * 1.5))
-        if cat_category == "AI / Tech / Hardware": raw_score += 8.0
-        elif cat_category == "Biotech / Pharma": raw_score += 5.0
-        composite_score = int(max(50, min(96, round(raw_score))))
+        composite_score, avg_win, _, avg_dump = compute_11d_score_from_assigned(assigned, cat_category, cohort_stats)
 
         field_value = (
             f"💵 **${price:.2f}** ({gap_pct:+.1f}%) • 🏊 Float: **{format_number(float_shares)}** • 📊 Vol: **{format_number(pm_vol)}** ({rotation_multiple:.1f}x Turnover)\n"
@@ -1413,6 +1402,59 @@ def generate_premarket_summary_md(records, known_catalysts, output_path):
 
 
 
+
+
+def compute_11d_score_from_assigned(assigned, cat_category, stats):
+    """Calculate calibrated 11D composite score (25-96) and cohort averages."""
+    dims_for_score = ["price", "gap", "turn", "vol", "rvol", "cat", "si", "pmturn", "rs", "phase", "cattag"]
+    valid_wins = [stats.get((d, assigned[d][0]), {}).get("win_rate", 0) for d in dims_for_score if (d, assigned[d][0]) in stats]
+    avg_win = sum(valid_wins) / len(valid_wins) if valid_wins else 0.0
+    valid_runs = [stats.get((d, assigned[d][0]), {}).get("avg_run", 0) for d in dims_for_score if (d, assigned[d][0]) in stats]
+    avg_run = sum(valid_runs) / len(valid_runs) if valid_runs else 0.0
+    valid_dumps = [stats.get((d, assigned[d][0]), {}).get("dump_rate", 0) for d in dims_for_score if (d, assigned[d][0]) in stats]
+    avg_dump = sum(valid_dumps) / len(valid_dumps) if valid_dumps else 0.0
+
+    raw_score = (avg_win * 0.50) + min(25.0, (avg_run / 35.0) * 25.0) + max(0.0, (25.0 - avg_dump))
+    if cat_category == "AI / Tech / Hardware":
+        raw_score += 6.0
+    elif cat_category == "Biotech / Pharma":
+        raw_score += 4.0
+    composite_score = int(max(25, min(96, round(raw_score))))
+    return composite_score, avg_win, avg_run, avg_dump
+
+
+def enrich_history_with_11d_scores(history_records, cohort_stats=None):
+    """Attach score_11d to each historical row using the shared 11D cohort formula."""
+    if not history_records:
+        return history_records
+    if cohort_stats is None:
+        cohort_stats = compute_4d_cohort_stats(history_records)
+
+    for r in history_records:
+        ticker = (r.get("ticker") or "").upper()
+        cat = r.get("catalyst_category") or "Contract / Momentum"
+        item = {
+            "name": ticker,
+            "description": r.get("company") or ticker,
+            "close": r.get("open_price") or 0.0,
+            "premarket_change": r.get("premarket_gap_pct") or 0.0,
+            "premarket_volume": r.get("premarket_volume") or 0,
+            "float_shares_outstanding": r.get("float_shares") or 1,
+            "volume": r.get("day_volume") or 0,
+            "relative_volume_10d_calc": r.get("relative_volume_10d_calc") or 0.0,
+        }
+        assigned = get_stock_assigned_cohorts(item, cat, {ticker: r})
+        ft = r.get("float_turnover_x")
+        if ft is not None:
+            if ft < 20.0:
+                assigned["turn"] = ("low", "< 20x")
+            elif ft <= 100.0:
+                assigned["turn"] = ("mid", "20x - 100x")
+            else:
+                assigned["turn"] = ("high", "> 100x")
+        score_11d, _, _, _ = compute_11d_score_from_assigned(assigned, cat, cohort_stats)
+        r["score_11d"] = score_11d
+    return history_records
 
 
 def compute_4d_cohort_stats(history_records):
@@ -2222,34 +2264,9 @@ def build_stock_4d_edge_panel_html(item, cat_category, history_records, stats):
 
 
     # Calculate 11D Composite Score
+    composite_score, avg_win, avg_run, avg_dump = compute_11d_score_from_assigned(assigned, cat_category, stats)
 
-    dims_for_score = ["price", "gap", "turn", "vol", "rvol", "cat", "si", "pmturn", "rs", "phase", "cattag"]
-
-    valid_wins = [stats.get((d, assigned[d][0]), {}).get("win_rate", 0) for d in dims_for_score if (d, assigned[d][0]) in stats]
-
-    avg_win = sum(valid_wins) / len(valid_wins) if valid_wins else 0.0
-
-    valid_runs = [stats.get((d, assigned[d][0]), {}).get("avg_run", 0) for d in dims_for_score if (d, assigned[d][0]) in stats]
-
-    avg_run = sum(valid_runs) / len(valid_runs) if valid_runs else 0.0
-
-    valid_dumps = [stats.get((d, assigned[d][0]), {}).get("dump_rate", 0) for d in dims_for_score if (d, assigned[d][0]) in stats]
-
-    avg_dump = sum(valid_dumps) / len(valid_dumps) if valid_dumps else 0.0
-
-
-
-    raw_score = (avg_win * 0.45) + min(35.0, (avg_run / 60.0) * 35.0) + max(0.0, (20.0 - avg_dump * 1.5))
-
-    if cat_category == "AI / Tech / Hardware": raw_score += 8.0
-
-    elif cat_category == "Biotech / Pharma": raw_score += 5.0
-
-    composite_score = int(max(50, min(96, round(raw_score))))
-
-
-
-    if composite_score >= 82:
+    if composite_score >= 75:
 
         score_label = "HIGH PROBABILITY EDGE"
 
@@ -2257,7 +2274,7 @@ def build_stock_4d_edge_panel_html(item, cat_category, history_records, stats):
 
         score_sub = f"Historical Win Rate: {avg_win:.1f}% | Dump Risk: LOW ({avg_dump:.1f}%)"
 
-    elif composite_score >= 70:
+    elif composite_score >= 65:
 
         score_label = "SOLID MOMENTUM EDGE"
 
@@ -2759,9 +2776,9 @@ def run_scanner():
 
 
 
-    # Compute 4D Cohort Statistics from History
-
+    # Compute 4D Cohort Statistics from History and enrich each historical row with its 11D score
     cohort_stats = compute_4d_cohort_stats(history_records)
+    enrich_history_with_11d_scores(history_records, cohort_stats)
 
 
 
@@ -3693,15 +3710,25 @@ def run_scanner():
 
 
 
-        <!-- KPI Cards Grid (Top 6) -->
+        <!-- KPI Cards Grid (Top 7) -->
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
 
           <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4">
 
             <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Tracked Stocks</span>
 
             <p id="kpi-total" class="text-2xl font-extrabold text-white mt-1">0</p>
+
+          </div>
+
+          <div class="bg-slate-950/80 border border-purple-500/30 rounded-xl p-4">
+
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-purple-300">Avg 11D Score</span>
+
+            <p id="kpi-11d-score" class="text-2xl font-extrabold text-purple-400 mt-1">0</p>
+
+            <span id="kpi-11d-sub" class="text-[10px] text-slate-500 font-sans block mt-0.5">Cohort Edge Avg</span>
 
           </div>
 
@@ -4071,7 +4098,7 @@ def run_scanner():
 
         <!-- Row 1: Existing Categorical Filters -->
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
 
           <!-- +2% Breakout Filter -->
 
@@ -4158,6 +4185,36 @@ def run_scanner():
               <option value="50">⚡ At least +50%</option>
 
               <option value="100">💥 100%+ Super-Runner</option>
+
+            </select>
+
+          </div>
+
+
+
+          <!-- Min 11D Score Filter -->
+
+          <div>
+
+            <label class="block text-xs font-semibold text-purple-300 mb-1.5 flex items-center gap-1">
+
+              <span>🎯</span> Min 11D Score
+
+            </label>
+
+            <select id="filter-min-11d" onchange="renderHistoryTable()" class="w-full bg-slate-950 border border-purple-500/40 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-400">
+
+              <option value="0">Any 11D Score</option>
+
+              <option value="60">📈 60+ (Above Baseline)</option>
+
+              <option value="65">⚡ 65+ (Solid Edge)</option>
+
+              <option value="70">🔥 70+ (High Edge)</option>
+
+              <option value="75">🎯 75+ (Elite Edge)</option>
+
+              <option value="80">💎 80+ (Top Quant Tier)</option>
 
             </select>
 
@@ -4323,7 +4380,7 @@ def run_scanner():
 
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
 
             
 
@@ -4507,6 +4564,42 @@ def run_scanner():
 
 
 
+            <!-- 6. 11D Composite Score -->
+
+            <div class="bg-slate-950/80 border border-purple-500/30 rounded-xl p-3 space-y-2">
+
+              <div class="flex items-center justify-between">
+
+                <span class="text-xs font-bold text-purple-300 flex items-center gap-1"><span>🎯</span> 11D Score</span>
+
+                <span class="text-[10px] text-slate-500 font-mono">Quant Edge</span>
+
+              </div>
+
+              <div class="flex flex-wrap gap-1" id="tier-score11d-btns">
+
+                <button type="button" onclick="setTierFilter('score11d', 'all')" id="btn-score11d-all" class="tier-btn-score11d px-2 py-1 rounded text-[11px] font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">All</button>
+
+                <button type="button" onclick="setTierFilter('score11d', 'low')" id="btn-score11d-low" class="tier-btn-score11d px-2 py-1 rounded text-[11px] font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-white">&lt; 65 (Spec)</button>
+
+                <button type="button" onclick="setTierFilter('score11d', 'mid')" id="btn-score11d-mid" class="tier-btn-score11d px-2 py-1 rounded text-[11px] font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-white">65 - 74 (Solid)</button>
+
+                <button type="button" onclick="setTierFilter('score11d', 'high')" id="btn-score11d-high" class="tier-btn-score11d px-2 py-1 rounded text-[11px] font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-white">&gt;= 75 (High)</button>
+
+              </div>
+
+              <div class="grid grid-cols-2 gap-1.5 pt-1">
+
+                <input id="input-score11d-min" type="number" step="1" min="0" max="100" placeholder="Min Score" oninput="onCustomRangeInput('score11d')" class="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-white focus:outline-none focus:border-purple-400">
+
+                <input id="input-score11d-max" type="number" step="1" min="0" max="100" placeholder="Max Score" oninput="onCustomRangeInput('score11d')" class="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-white focus:outline-none focus:border-purple-400">
+
+              </div>
+
+            </div>
+
+
+
           </div>
 
         </div>
@@ -4627,6 +4720,12 @@ def run_scanner():
 
                 </button>
 
+                <button type="button" onclick="setPivotDimension('score11d')" id="pdim-score11d" class="pdim-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-purple-300 hover:text-white border border-purple-500/30 bg-slate-950">
+
+                  🎯 11D Score Tiers
+
+                </button>
+
               </div>
 
             </div>
@@ -4646,6 +4745,8 @@ def run_scanner():
                     <th class="py-2.5 px-3">Segment Bucket</th>
 
                     <th class="py-2.5 px-2 text-center">Count</th>
+
+                    <th class="py-2.5 px-2 text-right text-purple-300">Avg 11D</th>
 
                     <th class="py-2.5 px-2 text-right">+2% Rate</th>
 
@@ -4728,6 +4829,8 @@ def run_scanner():
                 <select id="scatter-x" onchange="renderScatterChart()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-sky-500">
 
                   <option value="open_price">09:30 Open Price ($)</option>
+
+                  <option value="score_11d">11D Composite Score</option>
 
                   <option value="premarket_gap_pct">PM Gap %</option>
 
@@ -4816,6 +4919,8 @@ def run_scanner():
                 <th class="py-3 px-3 font-bold cursor-pointer whitespace-nowrap" onclick="sortTable('date')">Date ↕</th>
 
                 <th class="py-3 px-3 font-bold cursor-pointer whitespace-nowrap" onclick="sortTable('ticker')">Ticker ↕</th>
+
+                <th class="py-3 px-2 font-bold text-center cursor-pointer whitespace-nowrap text-purple-300" onclick="sortTable('score_11d')">11D Score ↕</th>
 
                 <th class="py-3 px-3 font-bold cursor-pointer whitespace-nowrap" onclick="sortTable('catalyst_category')">Company & Catalyst ↕</th>
 
@@ -4911,7 +5016,7 @@ def run_scanner():
 
 
 
-      <div id="modal-kpi-bar" class="grid grid-cols-2 sm:grid-cols-5 gap-2 p-4 bg-slate-950/50 border-b border-slate-800 text-xs font-mono">
+      <div id="modal-kpi-bar" class="grid grid-cols-2 sm:grid-cols-6 gap-2 p-4 bg-slate-950/50 border-b border-slate-800 text-xs font-mono">
 
       </div>
 
@@ -4930,6 +5035,8 @@ def run_scanner():
                 <th class="py-2.5 px-3">Date</th>
 
                 <th class="py-2.5 px-3">Ticker</th>
+
+                <th class="py-2.5 px-2 text-center text-purple-300">11D Score</th>
 
                 <th class="py-2.5 px-3">Company & Catalyst</th>
 
@@ -5037,9 +5144,27 @@ def run_scanner():
 
       vol: {{ min: null, max: null, preset: 'all' }},
 
-      rvol: {{ min: null, max: null, preset: 'all' }}
+      rvol: {{ min: null, max: null, preset: 'all' }},
+
+      score11d: {{ min: null, max: null, preset: 'all' }}
 
     }};
+
+    function get11DScore(row) {{
+      if (row && row.score_11d !== null && row.score_11d !== undefined && !isNaN(Number(row.score_11d))) {{
+        return Number(row.score_11d);
+      }}
+      return 0;
+    }}
+
+    function format11DBadge(score) {{
+      if (score >= 75) {{
+        return `<span class="px-1.5 py-0.5 rounded text-[11px] font-black font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 whitespace-nowrap" title="High Probability Edge (>=75)">🎯 ${{score}}</span>`;
+      }} else if (score >= 65) {{
+        return `<span class="px-1.5 py-0.5 rounded text-[11px] font-bold font-mono bg-purple-500/20 text-purple-300 border border-purple-500/40 whitespace-nowrap" title="Solid Momentum Edge (65-74)">⚡ ${{score}}</span>`;
+      }}
+      return `<span class="px-1.5 py-0.5 rounded text-[11px] font-semibold font-mono bg-slate-800 text-slate-300 border border-slate-700 whitespace-nowrap" title="Speculative Play (<65)">${{score}}</span>`;
+    }}
 
 
 
@@ -5745,6 +5870,20 @@ def run_scanner():
 
         document.getElementById("input-rvol-max").value = tierFilters.rvol.max !== null ? tierFilters.rvol.max : "";
 
+      }} else if (type === 'score11d') {{
+
+        if (preset === 'all') {{ tierFilters.score11d.min = null; tierFilters.score11d.max = null; }}
+
+        else if (preset === 'low') {{ tierFilters.score11d.min = null; tierFilters.score11d.max = 64.99; }}
+
+        else if (preset === 'mid') {{ tierFilters.score11d.min = 65; tierFilters.score11d.max = 74.99; }}
+
+        else if (preset === 'high') {{ tierFilters.score11d.min = 75; tierFilters.score11d.max = null; }}
+
+        document.getElementById("input-score11d-min").value = tierFilters.score11d.min !== null ? tierFilters.score11d.min : "";
+
+        document.getElementById("input-score11d-max").value = tierFilters.score11d.max !== null ? Math.floor(tierFilters.score11d.max) : "";
+
       }}
 
 
@@ -5829,13 +5968,15 @@ def run_scanner():
 
       if (document.getElementById("filter-min-run")) document.getElementById("filter-min-run").value = "0";
 
+      if (document.getElementById("filter-min-11d")) document.getElementById("filter-min-11d").value = "0";
+
       document.getElementById("filter-search").value = "";
 
       timingFilterFn = null;
 
 
 
-      ['open', 'gap', 'turn', 'vol', 'rvol'].forEach(t => {{
+      ['open', 'gap', 'turn', 'vol', 'rvol', 'score11d'].forEach(t => {{
 
         tierFilters[t] = {{ min: null, max: null, preset: 'all' }};
 
@@ -5904,6 +6045,8 @@ def run_scanner():
       const rsFilter = document.getElementById("filter-rs") ? document.getElementById("filter-rs").value : "All";
 
       const minRunFilter = document.getElementById("filter-min-run") ? parseFloat(document.getElementById("filter-min-run").value) : 0;
+
+      const min11DFilter = document.getElementById("filter-min-11d") ? parseFloat(document.getElementById("filter-min-11d").value) : 0;
 
       const search = (document.getElementById("filter-search").value || "").trim().toLowerCase();
 
@@ -6006,6 +6149,16 @@ def run_scanner():
         if (tierFilters.rvol.min !== null && rvolVal < tierFilters.rvol.min) return false;
 
         if (tierFilters.rvol.max !== null && rvolVal > tierFilters.rvol.max) return false;
+
+        // 11D Composite Score (both dropdown threshold & quick-tier/custom range)
+
+        const s11d = get11DScore(row);
+
+        if (min11DFilter > 0 && s11d < min11DFilter) return false;
+
+        if (tierFilters.score11d.min !== null && s11d < tierFilters.score11d.min) return false;
+
+        if (tierFilters.score11d.max !== null && s11d > tierFilters.score11d.max) return false;
 
 
 
@@ -6129,6 +6282,11 @@ def run_scanner():
 
       document.getElementById("kpi-total").innerText = total;
 
+      const avg11D = total > 0 ? (filtered.reduce((acc, r) => acc + get11DScore(r), 0) / total).toFixed(1) : "0.0";
+      const highEdgeCount = filtered.filter(r => get11DScore(r) >= 70).length;
+      if (document.getElementById("kpi-11d-score")) document.getElementById("kpi-11d-score").innerText = avg11D + "/100";
+      if (document.getElementById("kpi-11d-sub")) document.getElementById("kpi-11d-sub").innerText = `${{highEdgeCount}}/${{total}} >= 70 High Edge`;
+
       document.getElementById("kpi-breakout").innerText = winRate + "% (" + winCount + "/" + total + ")";
 
       if (document.getElementById("kpi-maxrun")) document.getElementById("kpi-maxrun").innerText = (avgMaxRun > 0 ? "+" : "") + avgMaxRun + "%";
@@ -6251,7 +6409,7 @@ def run_scanner():
 
       if (filtered.length === 0) {{
 
-        tbody.innerHTML = '<tr><td colspan="22" class="py-8 text-center text-slate-500 italic font-sans">No historical gapper records match your selected parameters.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="23" class="py-8 text-center text-slate-500 italic font-sans">No historical gapper records match your selected parameters.</td></tr>';
 
       }} else {{
 
@@ -6444,6 +6602,8 @@ def run_scanner():
                 <a href="https://www.tradingview.com/symbols/${{r.ticker}}/" target="_blank" class="hover:text-sky-400 underline decoration-slate-600 underline-offset-2">${{r.ticker}}</a>
 
               </td>
+
+              <td class="py-2.5 px-2 text-center whitespace-nowrap">${{format11DBadge(get11DScore(r))}}</td>
 
               <td class="py-2.5 px-3 font-sans truncate max-w-[200px]">
 
@@ -6687,6 +6847,18 @@ def run_scanner():
 
         ];
 
+      }} else if (currentPivotDim === 'score11d') {{
+
+        buckets = [
+
+          {{ name: "< 65 (Speculative Play)", key: 'low', filterFn: r => get11DScore(r) < 65 }},
+
+          {{ name: "65 - 74 (Solid Momentum Edge)", key: 'mid', filterFn: r => get11DScore(r) >= 65 && get11DScore(r) < 75 }},
+
+          {{ name: ">= 75 (High Probability Edge)", key: 'high', filterFn: r => get11DScore(r) >= 75 }}
+
+        ];
+
       }}
 
 
@@ -6712,6 +6884,8 @@ def run_scanner():
               <td class="py-2.5 px-3 font-semibold text-slate-400 whitespace-nowrap">${{b.name}}</td>
 
               <td class="py-2.5 px-2 text-center text-slate-500">0 (0.0%)</td>
+
+              <td class="py-2.5 px-2 text-right text-slate-500">-</td>
 
               <td class="py-2.5 px-2 text-right text-slate-500">-</td>
 
@@ -6767,6 +6941,9 @@ def run_scanner():
 
         const avgFade = (bRows.reduce((acc, r) => acc + (r.fade_from_high_pct || 0), 0) / n).toFixed(1);
 
+        const avg11D = (bRows.reduce((acc, r) => acc + get11DScore(r), 0) / n).toFixed(1);
+        const score11DClass = avg11D >= 75 ? "text-emerald-400 font-bold" : (avg11D >= 65 ? "text-purple-300 font-bold" : "text-slate-300");
+
 
 
         const winClass = winRate >= 80 ? "text-emerald-400 font-bold" : (winRate >= 50 ? "text-emerald-500" : "text-amber-400");
@@ -6786,6 +6963,8 @@ def run_scanner():
             <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">${{b.name}}</td>
 
             <td class="py-2.5 px-2 text-center text-slate-300">${{n}} <span class="text-[10px] text-slate-500">(${{share}}%)</span></td>
+
+            <td class="py-2.5 px-2 text-right ${{score11DClass}}">${{avg11D}}</td>
 
             <td class="py-2.5 px-2 text-right ${{winClass}}">${{winRate}}%</td>
 
@@ -6937,6 +7116,10 @@ def run_scanner():
 
         renderHistoryTable();
 
+      }} else if (dim === 'score11d') {{
+
+        setTierFilter('score11d', key);
+
       }}
 
 
@@ -6972,6 +7155,8 @@ def run_scanner():
       const xLabels = {{
 
         open_price: "09:30 Open Price ($)",
+
+        score_11d: "11D Composite Score",
 
         premarket_gap_pct: "Pre-Market Gap %",
 
@@ -7055,7 +7240,7 @@ def run_scanner():
 
           const sTimeStr = formatMinutesToTime(currentExitMinutes);
 
-          return `<b>${{r.ticker}}</b> (${{r.date}})<br>${{r.company || ''}}<br>Category: ${{r.catalyst_category || 'Momentum'}}<br>${{xLabels[xKey]}}: ${{xStr}}<br>${{yLabels[yKey]}}: ${{yStr}}%<br>Max Run: +${{(r.max_gain_pct||0).toFixed(1)}}% | Close Ret: ${{(r.day_return_pct||0).toFixed(1)}}%<br>Sim Realized (${{sTpStr}} / ${{sTimeStr}}): ${{simRet >= 0 ? '+' : ''}}${{simRet.toFixed(1)}}%`;
+          return `<b>${{r.ticker}}</b> (${{r.date}})<br>${{r.company || ''}}<br>11D Score: <b>${{get11DScore(r)}}/100</b> | Category: ${{r.catalyst_category || 'Momentum'}}<br>${{xLabels[xKey]}}: ${{xStr}}<br>${{yLabels[yKey]}}: ${{yStr}}%<br>Max Run: +${{(r.max_gain_pct||0).toFixed(1)}}% | Close Ret: ${{(r.day_return_pct||0).toFixed(1)}}%<br>Sim Realized (${{sTpStr}} / ${{sTimeStr}}): ${{simRet >= 0 ? '+' : ''}}${{simRet.toFixed(1)}}%`;
 
         }});
 
@@ -7531,6 +7716,8 @@ def run_scanner():
 
       const avgSim = n > 0 ? (matched.reduce((acc, r) => acc + getSimExitReturn(r), 0) / n).toFixed(1) : "0.0";
 
+      const avg11DModal = n > 0 ? (matched.reduce((acc, r) => acc + get11DScore(r), 0) / n).toFixed(1) : "0.0";
+
 
 
       document.getElementById("modal-kpi-bar").innerHTML = `
@@ -7540,6 +7727,14 @@ def run_scanner():
           <span class="text-[10px] text-slate-400 uppercase font-semibold">Cohort Size</span>
 
           <p class="text-sm font-bold text-white mt-0.5">${{n}} Stocks</p>
+
+        </div>
+
+        <div class="bg-slate-900 border border-purple-500/30 rounded-lg p-2 text-center">
+
+          <span class="text-[10px] text-purple-300 uppercase font-semibold">Avg 11D Score</span>
+
+          <p class="text-sm font-bold text-purple-400 mt-0.5">${{avg11DModal}}/100</p>
 
         </div>
 
@@ -7678,6 +7873,8 @@ def run_scanner():
               <a href="https://www.tradingview.com/symbols/${{r.ticker}}/" target="_blank" class="hover:text-sky-400 underline decoration-slate-600">${{r.ticker}}</a>
 
             </td>
+
+            <td class="py-2 px-2 text-center whitespace-nowrap">${{format11DBadge(get11DScore(r))}}</td>
 
             <td class="py-2 px-3 truncate max-w-[200px]">
 
