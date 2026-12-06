@@ -58,8 +58,8 @@ jobs:
 
       - name: Commit and Push Updated Results
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Actions Automation"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
           git add index.html data/gappers_history.csv reports/gappers.json reports/premarket_summary.md || true
           if git diff --staged --quiet; then
             echo "No changes to commit."
