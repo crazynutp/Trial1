@@ -22,6 +22,8 @@ ENV/
 
 # Generated ephemeral reports (charts and temp html)
 reports/*.png
+reports/dashboard.html
+reports/metals.html
 
 # Keep core report data files for follow-through tracker and analytics
 !reports/gappers.json

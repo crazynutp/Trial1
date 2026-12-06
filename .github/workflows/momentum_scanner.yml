@@ -60,7 +60,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Actions Automation"
-          git add index.html data/gappers_history.csv reports/gappers.json reports/premarket_summary.md reports/dashboard.html || true
+          git add index.html data/gappers_history.csv reports/gappers.json reports/premarket_summary.md || true
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else

@@ -57,7 +57,7 @@ st.markdown(
 WORKSPACE_ROOT = Path(__file__).resolve().parent
 DATA_FILE = WORKSPACE_ROOT / "data" / "gappers_history.csv"
 REPORTS_DIR = WORKSPACE_ROOT / "reports"
-DASHBOARD_HTML_FILE = REPORTS_DIR / "dashboard.html"
+DASHBOARD_HTML_FILE = WORKSPACE_ROOT / "index.html"
 METALS_HTML_FILE = WORKSPACE_ROOT / "metals.html"
 
 # Sidebar Navigation Selector
